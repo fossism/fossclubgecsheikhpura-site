@@ -1,0 +1,533 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import NetworkCanvas from "../components/NetworkCanvas.astro";
+import InteractiveTerminal from "../components/InteractiveTerminal.astro";
+import LivingEmblem from "../components/LivingEmblem.astro";
+import {
+  CLUB_META,
+  MARQUEE_ITEMS,
+  PILLARS,
+  TEAM_MEMBERS,
+  SOCIAL_LINKS,
+  CLUB_TIMELINE,
+  memberInitials,
+} from "../data/club";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const allEvents = (await getCollection("events")).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const featuredEvent = allEvents.find((e) => e.data.featured) ?? allEvents[0];
+const latestEvents = allEvents.slice(0, 6);
+const corePreview = TEAM_MEMBERS.filter((m) => m.group === "core" || m.group === "design");
+const resources = (await getCollection("resources")).sort((a, b) => a.data.order - b.data.order);
+
+// Real 16-month Campus Pulse computed directly from src/content/events (Sep 2025 → Dec 2026)
+const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const pulseMonths = Array.from({ length: 16 }, (_, idx) => {
+  const totalMonths = 2025 * 12 + 8 + idx; // Aug = 7, Sep = 8 (0-indexed)
+  const year = Math.floor(totalMonths / 12);
+  const monthIdx = totalMonths % 12;
+  const key = `${year}-${String(monthIdx + 1).padStart(2, "0")}`;
+  const eventsInMonth = allEvents.filter((e) => e.data.date.startsWith(key));
+  return {
+    key,
+    label: `${monthNames[monthIdx]} '${String(year).slice(2)}`,
+    short: monthNames[monthIdx][0],
+    events: eventsInMonth,
+    count: eventsInMonth.length,
+    lead: eventsInMonth[0] ?? null,
+  };
+});
+
+function accentHex(cat: string) {
+  if (cat === "ai") return "#e0b26d";
+  if (cat === "linux") return "#38bdf8";
+  return "#4ade80";
+}
+---
+
+<BaseLayout>
+  <!-- =========================================================
+       HERO — Constellation Canvas + Ambient Orbs + Terminal
+  ========================================================== -->
+  <section class="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
+    <NetworkCanvas />
+
+    <!-- Subtle ambient glowing orbs -->
+    <div
+      class="ambient-orb -top-12 right-[12%] h-72 w-72 bg-[#22b34f]/20"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="ambient-orb bottom-6 left-[8%] h-64 w-64 bg-[#0ea5e9]/15"
+      style="animation-delay: -5s;"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-7">
+        <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#22b34f]/35 bg-[#22b34f]/10 px-3.5 py-1.5 text-xs font-semibold text-[var(--brand-bright)] backdrop-blur-md">
+          <span class="status-dot"></span>
+          <span>FOSS United Chapter · Sheikhpura, Bihar</span>
+          <span class="hidden font-mono text-[0.68rem] opacity-75 sm:inline">| Est. Aug 2025</span>
+        </div>
+
+        <h1 class="text-[clamp(2.9rem,6.7vw,5.25rem)] font-extrabold leading-[1.0] tracking-[-0.042em] text-[var(--text)]">
+          Build openly.<br />
+          <span class="text-gradient">Ship in public.</span>
+        </h1>
+
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
+          The student-run Free and Open Source Software collective at
+          <strong class="text-[var(--text)]">Government Engineering College, Sheikhpura</strong>.
+          We host Linux installfests, Git workshops, GSoC mentorship, and Digital Commons sessions — built by students, free forever.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href={`${base}/join`} class="btn-primary px-6 py-3 text-sm sm:text-[0.95rem]">
+            Join the Community →
+          </a>
+          <a href={`${base}/events`} class="btn-secondary px-6 py-3 text-sm sm:text-[0.95rem]">
+            Explore {allEvents.length} Events
+          </a>
+          <button
+            type="button"
+            onclick="window.fossOpenCmdK?.()"
+            class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-card)] px-4 py-3 font-mono text-xs text-[var(--text-muted)] transition hover:border-[var(--brand)]/50 hover:text-[var(--text)]"
+          >
+            <span>Press</span>
+            <kbd class="rounded border border-[var(--border-strong)] px-1.5 py-0.5 text-[0.68rem] text-[var(--brand-bright)]">⌘K</kbd>
+          </button>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-[var(--text-dim)]">
+          <span>📍 {CLUB_META.coordinates}</span>
+          <span>⚡ Powered by Astro 7</span>
+          <span>🔓 {CLUB_META.license}</span>
+        </div>
+      </div>
+
+      <div class="relative lg:col-span-5">
+        <div
+          class="pointer-events-none absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-tr from-[#22b34f]/22 via-transparent to-[#0ea5e9]/18 blur-2xl"
+          aria-hidden="true"
+        ></div>
+        <InteractiveTerminal />
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       INFINITE MARQUEE STRIP
+  ========================================================== -->
+  <section class="marquee-wrap marquee-mask border-y border-[var(--border)] bg-[var(--bg-elev)]/60 py-4 overflow-hidden" aria-label="Club focus areas">
+    <div class="marquee-track flex items-center gap-8 font-mono text-xs font-semibold tracking-[0.2em] text-[var(--text-muted)]">
+      {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item) => (
+        <span class="inline-flex items-center gap-8 whitespace-nowrap">
+          <span class="transition-colors hover:text-[var(--brand-bright)]">{item}</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--brand)]/70"></span>
+        </span>
+      ))}
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BENTO IMPACT GRID
+  ========================================================== -->
+  <section class="mx-auto max-w-6xl px-5 py-20 sm:px-6">
+    <div class="reveal grid gap-4 md:grid-cols-12">
+      <!-- Events Stat -->
+      <div class="glass-card spotlight-card rounded-3xl p-6 md:col-span-3">
+        <span class="font-mono text-[0.7rem] tracking-widest text-[var(--text-dim)] uppercase">Sessions Hosted</span>
+        <div
+          class="mt-3 font-[var(--font-display)] text-5xl font-extrabold text-[var(--brand-bright)]"
+          data-count-to={allEvents.length}
+          data-count-suffix="+"
+        >
+          {allEvents.length}+
+        </div>
+        <p class="mt-2 text-xs text-[var(--text-muted)]">Workshops, installfests &amp; talks archived on FOSS United.</p>
+      </div>
+
+      <!-- Organisers Stat -->
+      <div class="glass-card spotlight-card rounded-3xl p-6 md:col-span-3">
+        <span class="font-mono text-[0.7rem] tracking-widest text-[var(--text-dim)] uppercase">Active Builders</span>
+        <div
+          class="mt-3 font-[var(--font-display)] text-5xl font-extrabold text-[var(--text)]"
+          data-count-to={TEAM_MEMBERS.length}
+        >
+          {TEAM_MEMBERS.length}
+        </div>
+        <p class="mt-2 text-xs text-[var(--text-muted)]">Core organisers, design lead &amp; volunteers across campus.</p>
+      </div>
+
+      <!-- REAL 16-Month Interactive Event Pulse Card -->
+      <div class="glass-card spotlight-card pulse-card rounded-3xl p-6 md:col-span-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-mono text-[0.7rem] tracking-widest text-[var(--text-dim)] uppercase">Real Event Pulse · 16 Months</span>
+          <span class="rounded-full bg-[#22b34f]/15 px-2.5 py-0.5 font-mono text-[0.68rem] text-[var(--brand-bright)]">Sep 2025 → Dec 2026</span>
+        </div>
+
+        <div class="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-8">
+          {pulseMonths.map((m) => {
+            const hasEvent = m.count > 0;
+            const bg =
+              m.count >= 2
+                ? "#4ade80"
+                : m.count === 1
+                  ? m.lead?.data.category === "ai"
+                    ? "rgba(224, 178, 109, 0.85)"
+                    : m.lead?.data.category === "linux"
+                      ? "rgba(56, 189, 248, 0.85)"
+                      : "rgba(34, 179, 79, 0.78)"
+                  : "rgba(128, 148, 136, 0.14)";
+            return (
+              <div class="pulse-cell relative">
+                {hasEvent && m.lead ? (
+                  <a
+                    href={`${base}/events/${m.lead.id}`}
+                    aria-label={`${m.label}: ${m.events.map((e) => e.data.title).join(", ")}`}
+                    class="flex aspect-square flex-col items-center justify-center rounded-lg font-mono text-[0.62rem] font-bold text-[#041108] transition duration-150 hover:scale-110"
+                    style={`background:${bg};`}
+                  >
+                    <span>{m.short}</span>
+                    {m.count > 1 && <span class="text-[0.55rem] leading-none">×{m.count}</span>}
+                  </a>
+                ) : (
+                  <span
+                    class="flex aspect-square items-center justify-center rounded-lg font-mono text-[0.6rem] text-[var(--text-dim)]"
+                    style={`background:${bg};`}
+                  >
+                    {m.short}
+                  </span>
+                )}
+                <div class="pulse-tip pointer-events-none absolute bottom-full left-1/2 z-30 mb-2 w-max max-w-[200px] -translate-x-1/2 translate-y-1 rounded-xl border border-white/15 bg-[#080d12] px-2.5 py-1.5 text-center font-mono text-[0.64rem] text-[#f3f8f4] opacity-0 shadow-xl transition duration-150">
+                  <div class="font-bold text-[#4ade80]">{m.label}</div>
+                  {hasEvent ? (
+                    <div class="mt-0.5 leading-snug text-[#d2e2d7]">{m.events.map((e) => e.data.title).join(" · ")}</div>
+                  ) : (
+                    <div class="mt-0.5 text-[#7a8f82]">Break / planning</div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[0.7rem] text-[var(--text-dim)]">
+          <span>Hover or click any glowing month to inspect its session</span>
+          <span class="inline-flex items-center gap-2 font-mono">
+            <span class="inline-flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-[#4ade80]"></i>FOSS/Git/GSoC</span>
+            <span class="inline-flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-[#38bdf8]"></i>Linux</span>
+            <span class="inline-flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-[#e0b26d]"></i>AI</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Coordinates / Campus Origin -->
+      <div class="glass-card spotlight-card flex flex-col justify-between rounded-3xl p-6 md:col-span-5">
+        <div>
+          <span class="font-mono text-[0.7rem] tracking-widest text-[var(--text-dim)] uppercase">// Chapter Origin</span>
+          <h2 class="mt-2 text-2xl font-bold text-[var(--text)] sm:text-[1.7rem]">
+            Open-source energy rooted in <span class="text-gradient">Sheikhpura, Bihar.</span>
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+            Bridging GEC Sheikhpura directly into India's FOSS United ecosystem — from first commits to global fellowships.
+          </p>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-1.5">
+          {CLUB_TIMELINE.map((t) => (
+            <span class="rounded-full border border-[var(--border)] bg-[var(--bg-elev)] px-2.5 py-1 font-mono text-[0.66rem] text-[var(--text-muted)]">
+              <strong class="text-[var(--brand-bright)]">{t.date.split(" ")[0]}</strong> {t.title}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Interactive Living Emblem Mascot Card -->
+      <div class="glass-card spotlight-card flex flex-col items-center justify-between gap-4 rounded-3xl border-[#22b34f]/25 bg-gradient-to-br from-[#22b34f]/10 via-transparent to-[#0ea5e9]/6 p-6 text-center md:col-span-3">
+        <span class="font-mono text-[0.68rem] tracking-widest text-[var(--brand-bright)] uppercase">Interactive Mark</span>
+        <LivingEmblem size={108} />
+        <p class="text-[0.74rem] text-[var(--text-muted)]">
+          Move your cursor — click 3× for a surprise!
+        </p>
+      </div>
+
+      <!-- Quick Start Card -->
+      <div class="glass-card spotlight-card flex flex-col justify-between rounded-3xl border-[#22b34f]/25 bg-gradient-to-br from-[#22b34f]/14 via-transparent to-transparent p-6 md:col-span-4">
+        <div>
+          <span class="font-mono text-[0.7rem] tracking-widest text-[var(--brand-bright)] uppercase">Beginner Friendly</span>
+          <h3 class="mt-2 text-xl font-bold text-[var(--text)]">Never opened a terminal before?</h3>
+          <p class="mt-2 text-sm text-[var(--text-muted)]">
+            Start with our interactive tracks — copyable Git/Linux commands and saved browser checklists.
+          </p>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <a href={`${base}/resources`} class="btn-primary px-4 py-2 text-xs">Open Resource Hub →</a>
+          <a href={`${base}/branding`} class="btn-secondary px-4 py-2 text-xs">Brand Kit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FLAGSHIP SPOTLIGHT — Digital Commons & Agentic AI
+  ========================================================== -->
+  <section class="mx-auto max-w-6xl px-5 py-6 sm:px-6">
+    <div class="reveal relative overflow-hidden rounded-[2rem] border border-[#e0b26d]/35 bg-gradient-to-br from-[#b85f4d]/24 via-[var(--bg-card-solid)] to-[var(--bg-card-solid)] p-6 shadow-2xl sm:p-10">
+      <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-4">
+          <div class="poster-tilt mx-auto max-w-[290px] overflow-hidden rounded-2xl border border-white/15 shadow-[0_28px_60px_-20px_rgba(0,0,0,0.85)]">
+            <img
+              src={`${base}${featuredEvent.data.poster || "/assets/event-digital-commons.png"}`}
+              alt={featuredEvent.data.title}
+              class="aspect-[4/5] w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <div class="lg:col-span-8">
+          <span class="inline-flex items-center gap-2 rounded-full border border-[#e0b26d]/35 bg-[#b85f4d]/20 px-3.5 py-1 font-mono text-[0.72rem] font-semibold text-[#f0c987] uppercase">
+            ★ Signature Collaboration · BODHYA × FOSS United
+          </span>
+          <h2 class="mt-4 text-3xl font-extrabold sm:text-5xl">
+            <span class="text-terracotta">Digital Commons</span> &amp; Agentic AI
+          </h2>
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-muted)]">
+            {featuredEvent.data.summary}
+          </p>
+          <div class="mt-5 flex flex-wrap gap-3 font-mono text-xs text-[var(--text-muted)]">
+            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg-elev)]/80 px-3 py-1.5">📅 {featuredEvent.data.displayDate}</span>
+            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg-elev)]/80 px-3 py-1.5">🕒 {featuredEvent.data.time}</span>
+            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg-elev)]/80 px-3 py-1.5">📍 {featuredEvent.data.venue}</span>
+          </div>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href={`${base}/events/${featuredEvent.id}`} class="btn-primary px-5 py-2.5 text-sm">
+              Read Event Page →
+            </a>
+            <a
+              href={featuredEvent.data.fossUnitedUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary px-5 py-2.5 text-sm"
+            >
+              FOSS United Archive ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOUR PILLARS
+  ========================================================== -->
+  <section class="mx-auto max-w-6xl px-5 py-20 sm:px-6">
+    <div class="reveal mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <div class="font-mono text-xs tracking-widest text-[var(--brand-bright)] uppercase">// What we build &amp; teach</div>
+        <h2 class="mt-2 text-3xl font-extrabold text-[var(--text)] sm:text-4xl">Four core pillars</h2>
+      </div>
+      <p class="max-w-md text-sm text-[var(--text-muted)]">
+        Practical, hands-on engineering tracks designed to turn curious freshmen into confident upstream contributors.
+      </p>
+    </div>
+
+    <div class="reveal grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {PILLARS.map((p) => (
+        <article
+          class="glass-card spotlight-card card-accent-line flex flex-col rounded-2xl p-6 hover:-translate-y-1.5"
+          style={`--accent-line: ${
+            p.accent === "terracotta" ? "#e0b26d" : p.accent === "cyan" ? "#38bdf8" : "#4ade80"
+          };`}
+        >
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold text-[var(--brand-bright)]">{p.code}</span>
+            <span
+              class:list={[
+                "inline-flex h-10 w-10 items-center justify-center rounded-xl text-lg",
+                p.accent === "terracotta"
+                  ? "bg-[#b85f4d]/20 text-[#f0c987]"
+                  : p.accent === "cyan"
+                    ? "bg-[#0ea5e9]/15 text-[#38bdf8]"
+                    : "bg-[#22b34f]/15 text-[var(--brand-bright)]",
+              ]}
+            >
+              {p.icon === "git" ? "⌘" : p.icon === "terminal" ? ">_" : p.icon === "rocket" ? "↗" : "✺"}
+            </span>
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-[var(--text)]">{p.title}</h3>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-[var(--text-muted)]">{p.summary}</p>
+          <div class="mt-5 flex flex-wrap gap-1.5">
+            {p.tags.map((tag) => (
+              <span class="rounded-full border border-[var(--border)] px-2.5 py-0.5 font-mono text-[0.68rem] text-[var(--text-dim)]">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LATEST EVENTS GRID
+  ========================================================== -->
+  <section class="mx-auto max-w-6xl px-5 py-8 sm:px-6">
+    <div class="reveal mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <div class="font-mono text-xs tracking-widest text-[var(--brand-bright)] uppercase">// Recent activity</div>
+        <h2 class="mt-2 text-3xl font-extrabold text-[var(--text)] sm:text-4xl">Latest workshops &amp; talks</h2>
+      </div>
+      <a href={`${base}/events`} class="btn-secondary px-5 py-2.5 text-sm">View all {allEvents.length} events →</a>
+    </div>
+
+    <div class="reveal grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {latestEvents.map((ev) => (
+        <a
+          href={`${base}/events/${ev.id}`}
+          class="glass-card spotlight-card card-accent-line group flex flex-col rounded-2xl p-6 hover:-translate-y-1.5"
+          style={`--accent-line: ${accentHex(ev.data.category)};`}
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span
+              class:list={[
+                "rounded-full border px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold",
+                ev.data.category === "ai"
+                  ? "border-[#e0b26d]/35 bg-[#b85f4d]/18 text-[#f0c987]"
+                  : ev.data.category === "linux"
+                    ? "border-[#38bdf8]/35 bg-[#0ea5e9]/15 text-[#38bdf8]"
+                    : "border-[#22b34f]/30 bg-[#22b34f]/14 text-[var(--brand-bright)]",
+              ]}
+            >
+              {ev.data.categoryLabel}
+            </span>
+            <span class="font-mono text-[0.72rem] text-[var(--text-dim)]">{ev.data.displayDate}</span>
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-[var(--text)] transition-colors group-hover:text-[var(--brand-bright)]">
+            {ev.data.title}
+          </h3>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-[var(--text-muted)]">
+            {ev.data.summary}
+          </p>
+          <div class="mt-5 flex items-center justify-between border-t border-[var(--border)] pt-3.5 text-xs text-[var(--text-dim)]">
+            <span class="truncate">{ev.data.venue}</span>
+            <span class="shrink-0 font-semibold text-[var(--brand-bright)] transition-transform group-hover:translate-x-0.5">Read →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LEARNING TRACKS TEASER
+  ========================================================== -->
+  <section class="mx-auto max-w-6xl px-5 py-20 sm:px-6">
+    <div class="reveal mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <div class="font-mono text-xs tracking-widest text-[var(--brand-bright)] uppercase">// Starter guides</div>
+        <h2 class="mt-2 text-3xl font-extrabold text-[var(--text)] sm:text-4xl">Interactive resource tracks</h2>
+      </div>
+      <a href={`${base}/resources`} class="btn-secondary px-5 py-2.5 text-sm">Browse all guides →</a>
+    </div>
+
+    <div class="reveal grid gap-4 md:grid-cols-2">
+      {resources.map((r) => (
+        <a href={`${base}/resources/${r.id}`} class="glass-card spotlight-card card-accent-line group rounded-2xl p-6 hover:-translate-y-1">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="rounded-full border border-[#22b34f]/30 bg-[#22b34f]/12 px-2.5 py-0.5 text-[var(--brand-bright)]">{r.data.code}</span>
+            <span class="text-[var(--text-dim)]">{r.data.difficulty} · {r.data.readTime}</span>
+          </div>
+          <h3 class="mt-3 text-xl font-bold text-[var(--text)] transition-colors group-hover:text-[var(--brand-bright)]">
+            {r.data.title}
+          </h3>
+          <p class="mt-2 text-sm text-[var(--text-muted)]">{r.data.summary}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CORE TEAM PREVIEW
+  ========================================================== -->
+  <section class="mx-auto max-w-6xl px-5 py-8 sm:px-6">
+    <div class="reveal mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <div class="font-mono text-xs tracking-widest text-[var(--brand-bright)] uppercase">// People behind the club</div>
+        <h2 class="mt-2 text-3xl font-extrabold text-[var(--text)] sm:text-4xl">Core team &amp; design</h2>
+      </div>
+      <a href={`${base}/team`} class="btn-secondary px-5 py-2.5 text-sm">Meet all {TEAM_MEMBERS.length} organisers →</a>
+    </div>
+
+    <div class="reveal grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {corePreview.map((m) => (
+        <a
+          href={m.profileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="glass-card spotlight-card group flex items-center gap-3.5 rounded-2xl p-4 hover:-translate-y-1"
+        >
+          <span
+            class:list={[
+              "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl font-[var(--font-display)] text-sm font-extrabold text-[#041108] transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3",
+              m.group === "design"
+                ? "bg-gradient-to-br from-[#f0c987] to-[#b85f4d]"
+                : "bg-gradient-to-br from-[#4ade80] to-[#22b34f]",
+            ]}
+          >
+            {memberInitials(m.name)}
+          </span>
+          <div class="min-w-0">
+            <div class="truncate text-sm font-bold text-[var(--text)]">{m.name}</div>
+            <div class="truncate text-xs text-[var(--text-muted)]">{m.role}</div>
+            <div class="truncate font-mono text-[0.68rem] text-[var(--text-dim)]">@{m.handle}</div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- =========================================================
+       JOIN BANNER
+  ========================================================== -->
+  <section class="mx-auto max-w-6xl px-5 pt-20 sm:px-6">
+    <div class="reveal relative overflow-hidden rounded-[2rem] border border-[#22b34f]/35 bg-gradient-to-br from-[#22b34f]/16 via-[var(--bg-card-solid)] to-[var(--bg-card-solid)] p-8 shadow-2xl sm:p-12">
+      <div class="grid items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <span class="font-mono text-xs font-semibold tracking-widest text-[var(--brand-bright)] uppercase">// Open to everyone</span>
+          <h2 class="mt-3 text-3xl font-extrabold text-[var(--text)] sm:text-5xl">
+            Ready to make your first <span class="text-gradient">commit?</span>
+          </h2>
+          <p class="mt-4 max-w-xl text-base text-[var(--text-muted)]">
+            No gatekeeping, no fees, no prior experience required. Jump into our Telegram or Matrix rooms and build with us.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="https://t.me/fossclubgecsheikhpura" target="_blank" rel="noopener noreferrer" class="btn-primary px-6 py-3 text-sm">
+              Join Telegram Group →
+            </a>
+            <a href={`${base}/join`} class="btn-secondary px-6 py-3 text-sm">
+              Onboarding &amp; FAQ
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 lg:col-span-5">
+          {SOCIAL_LINKS.map((s) => (
+            <a
+              href={s.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="glass-card spotlight-card flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-[var(--text)] hover:-translate-y-0.5"
+            >
+              <span class="inline-flex items-center gap-2 truncate">
+                <span class="h-2 w-2 shrink-0 rounded-full" style={`background:${s.color};`}></span>
+                <span class="truncate">{s.name}</span>
+              </span>
+              <span class="text-xs text-[var(--brand-bright)]">↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

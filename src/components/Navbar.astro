@@ -1,0 +1,161 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const navItems = [
+  { label: "Home", href: `${base}/`, match: "/" },
+  { label: "Events", href: `${base}/events`, match: "/events" },
+  { label: "Resources", href: `${base}/resources`, match: "/resources" },
+  { label: "Team", href: `${base}/team`, match: "/team" },
+  { label: "Branding", href: `${base}/branding`, match: "/branding" },
+];
+
+function isActive(match: string) {
+  const clean = base ? pathname.replace(base, "") || "/" : pathname;
+  if (match === "/") return clean === "/";
+  return clean === match || clean.startsWith(`${match}/`);
+}
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4 pointer-events-none">
+  <div
+    class="pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-[var(--border)] bg-[var(--bg-glass)] px-3 py-2 shadow-[0_14px_40px_-22px_rgba(0,0,0,0.75)] backdrop-blur-xl sm:px-4"
+  >
+    <a href={`${base}/`} class="flex shrink-0 items-center gap-2.5 group" aria-label="FOSS Club GEC Sheikhpura Home">
+      <img
+        src={`${base}/assets/emblem.svg`}
+        alt="FOSS Club GEC Sheikhpura Emblem"
+        width="34"
+        height="34"
+        class="h-8 w-8 rounded-lg transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105"
+      />
+      <span class="flex flex-col leading-tight">
+        <strong class="font-[var(--font-display)] text-[0.95rem] font-bold tracking-tight text-[var(--text)]">
+          FOSS Club
+        </strong>
+        <span class="text-[0.68rem] font-medium text-[var(--text-muted)]">GEC Sheikhpura</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
+      {navItems.map((item) => {
+        const active = isActive(item.match);
+        return (
+          <a
+            href={item.href}
+            class:list={[
+              "rounded-full px-3.5 py-1.5 text-[0.86rem] font-medium transition-all duration-150",
+              active
+                ? "bg-[var(--brand-soft)] text-[var(--brand-bright)] ring-1 ring-[var(--brand)]/35"
+                : "text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]",
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button
+        type="button"
+        id="open-cmdk"
+        class="hidden items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-card)] px-3 py-1.5 font-mono text-[0.74rem] text-[var(--text-muted)] transition hover:border-[var(--brand)]/50 hover:text-[var(--text)] lg:inline-flex cursor-pointer"
+        aria-label="Open command palette"
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <span>Search</span>
+        <kbd class="rounded border border-[var(--border-strong)] px-1.5 py-0.5 text-[0.65rem] text-[var(--text-dim)]">⌘K</kbd>
+      </button>
+
+      <button
+        type="button"
+        id="theme-toggle-btn"
+        class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]"
+        aria-label="Toggle theme"
+      >
+        <svg class="icon-sun h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg class="icon-moon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+
+      <a href={`${base}/join`} class="btn-primary hidden px-4 py-2 text-[0.83rem] sm:inline-flex">
+        Join Club
+      </a>
+
+      <button
+        type="button"
+        id="mobile-drawer-toggle"
+        class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--text)] md:hidden"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-nav-drawer"
+    class="pointer-events-auto mx-auto mt-2 hidden max-w-6xl flex-col gap-1 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card-solid)] p-3 shadow-2xl md:hidden"
+    aria-label="Mobile navigation"
+  >
+    {navItems.map((item) => (
+      <a
+        href={item.href}
+        class:list={[
+          "rounded-xl px-3.5 py-2.5 text-sm font-medium transition",
+          isActive(item.match)
+            ? "bg-[var(--brand-soft)] text-[var(--brand-bright)]"
+            : "text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]",
+        ]}
+      >
+        {item.label}
+      </a>
+    ))}
+    <a href={`${base}/join`} class="btn-primary mt-1 px-4 py-2.5 text-center text-sm">
+      Join the Community →
+    </a>
+  </nav>
+</header>
+
+<script is:inline>
+  document.addEventListener("astro:page-load", () => {
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    if (themeBtn) {
+      themeBtn.onclick = () => window.fossToggleTheme?.();
+    }
+
+    const cmdBtn = document.getElementById("open-cmdk");
+    if (cmdBtn) {
+      cmdBtn.onclick = () => window.fossOpenCmdK?.();
+    }
+
+    const toggle = document.getElementById("mobile-drawer-toggle");
+    const drawer = document.getElementById("mobile-nav-drawer");
+    if (toggle && drawer) {
+      toggle.onclick = () => {
+        const open = !drawer.classList.contains("hidden");
+        drawer.classList.toggle("hidden", open);
+        drawer.classList.toggle("flex", !open);
+        toggle.setAttribute("aria-expanded", String(!open));
+      };
+      drawer.querySelectorAll("a").forEach((a) => {
+        a.onclick = () => {
+          drawer.classList.add("hidden");
+          drawer.classList.remove("flex");
+          toggle.setAttribute("aria-expanded", "false");
+        };
+      });
+    }
+  });
+</script>

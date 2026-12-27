@@ -1,0 +1,101 @@
+---
+import { getCollection } from "astro:content";
+import { CLUB_META, SOCIAL_LINKS, TEAM_MEMBERS } from "../data/club";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const eventCount = (await getCollection("events")).length;
+const teamCount = TEAM_MEMBERS.length;
+---
+
+<footer class="relative mt-24 overflow-hidden border-t border-[var(--border)] bg-[var(--bg-elev)]/80 backdrop-blur-md">
+  <div class="relative z-10 mx-auto max-w-6xl px-5 pt-14 pb-8 sm:px-6">
+    <div class="grid gap-10 border-b border-[var(--border)] pb-12 sm:grid-cols-2 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <a href={`${base}/`} class="inline-flex items-center gap-3 group">
+          <img
+            src={`${base}/assets/emblem.svg`}
+            alt="FOSS Club GEC Sheikhpura"
+            width="38"
+            height="38"
+            class="h-9 w-9 rounded-lg transition-transform duration-300 group-hover:rotate-6"
+          />
+          <div class="leading-tight">
+            <div class="font-[var(--font-display)] text-lg font-bold text-[var(--text)]">FOSS Club</div>
+            <div class="text-xs text-[var(--text-muted)]">{CLUB_META.college}</div>
+          </div>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-[var(--text-muted)]">
+          Student-led Free and Open Source Software community empowering builders in Bihar through Linux, Git, GSoC mentorship, and Digital Commons.
+        </p>
+        <div class="mt-4 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-card)] px-3 py-1 font-mono text-[0.72rem] text-[var(--text-muted)]">
+          <span class="status-dot"></span>
+          <span>{CLUB_META.coordinates}</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h4 class="font-mono text-xs font-semibold tracking-widest text-[var(--text-dim)] uppercase">Explore</h4>
+        <ul class="mt-4 space-y-2.5 text-sm text-[var(--text-muted)]">
+          <li><a href={`${base}/`} class="transition hover:text-[var(--brand-bright)]">Home</a></li>
+          <li><a href={`${base}/events`} class="transition hover:text-[var(--brand-bright)]">Events ({eventCount})</a></li>
+          <li><a href={`${base}/resources`} class="transition hover:text-[var(--brand-bright)]">Resources</a></li>
+          <li><a href={`${base}/team`} class="transition hover:text-[var(--brand-bright)]">Team ({teamCount})</a></li>
+          <li><a href={`${base}/branding`} class="transition hover:text-[var(--brand-bright)]">Branding Kit</a></li>
+          <li><a href={`${base}/join`} class="transition hover:text-[var(--brand-bright)]">Join &amp; FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h4 class="font-mono text-xs font-semibold tracking-widest text-[var(--text-dim)] uppercase">FOSS United</h4>
+        <ul class="mt-4 space-y-2.5 text-sm text-[var(--text-muted)]">
+          <li><a href={CLUB_META.chapterUrl} target="_blank" rel="noopener noreferrer" class="transition hover:text-[var(--brand-bright)]">Chapter Page ↗</a></li>
+          <li><a href={CLUB_META.rssUrl} target="_blank" rel="noopener noreferrer" class="transition hover:text-[var(--brand-bright)]">Events RSS Feed ↗</a></li>
+          <li><a href="https://github.com/fossism/fossclubgecsheikhpura-site" target="_blank" rel="noopener noreferrer" class="transition hover:text-[var(--brand-bright)]">Site Source Code ↗</a></li>
+          <li><a href="https://fossunited.org/fosshack" target="_blank" rel="noopener noreferrer" class="transition hover:text-[var(--brand-bright)]">FOSS Hack ↗</a></li>
+          <li><a href="https://forum.fossunited.org" target="_blank" rel="noopener noreferrer" class="transition hover:text-[var(--brand-bright)]">Community Forum ↗</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h4 class="font-mono text-xs font-semibold tracking-widest text-[var(--text-dim)] uppercase">Connect</h4>
+        <ul class="mt-4 grid grid-cols-2 gap-2 text-sm text-[var(--text-muted)]">
+          {SOCIAL_LINKS.map((s) => (
+            <li>
+              <a
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 transition hover:text-[var(--brand-bright)]"
+              >
+                <span>{s.name}</span>
+                <span class="text-xs opacity-60">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+          class="mt-6 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-card)] px-3.5 py-1.5 font-mono text-[0.72rem] text-[var(--text-muted)] transition hover:border-[var(--brand)]/50 hover:text-[var(--brand-bright)]"
+        >
+          <span>Back to top</span>
+          <span>↑</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-start justify-between gap-3 pt-7 text-xs text-[var(--text-dim)] sm:flex-row sm:items-center">
+      <span>© 2026 FOSS Club, GEC Sheikhpura · Content licensed under {CLUB_META.license}</span>
+      <span class="font-mono">
+        Built with <span class="text-[var(--brand-bright)]">Astro</span> + Tailwind CSS · Press <kbd class="rounded border border-[var(--border-strong)] px-1.5 py-0.5 text-[0.68rem]">⌘K</kbd> · Try <span class="text-[var(--brand-bright)]">↑↑↓↓←→←→BA</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Editorial giant background wordmark -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none select-none overflow-hidden text-center font-[var(--font-display)] text-[clamp(4.2rem,15vw,13.5rem)] font-extrabold leading-[0.8] tracking-[-0.055em] text-[var(--text)]/[0.035]"
+  >
+    FOSS CLUB
+  </div>
+</footer>

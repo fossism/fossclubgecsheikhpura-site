@@ -1,0 +1,218 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { CLUB_META } from "../../data/club";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const events = (await getCollection("events")).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const categories = [
+  { key: "all", label: `All (${events.length})` },
+  { key: "gsoc", label: "GSoC & Careers" },
+  { key: "linux", label: "Linux" },
+  { key: "git", label: "Git & Tools" },
+  { key: "ai", label: "AI & Commons" },
+  { key: "foss", label: "FOSS Basics" },
+];
+
+function accentHex(cat: string) {
+  if (cat === "ai") return "#e0b26d";
+  if (cat === "linux") return "#38bdf8";
+  return "#4ade80";
+}
+---
+
+<BaseLayout title="Events & Workshops — FOSS Club GEC Sheikhpura">
+  <section class="mx-auto max-w-6xl px-5 pt-32 pb-12 sm:px-6 sm:pt-36">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <div class="font-mono text-xs tracking-widest text-[var(--brand-bright)] uppercase">// Event Archive</div>
+        <h1 class="mt-2 text-4xl font-extrabold text-[var(--text)] sm:text-6xl">
+          Workshops, talks &amp; <span class="text-gradient">installfests.</span>
+        </h1>
+        <p class="mt-4 max-w-2xl text-base text-[var(--text-muted)]">
+          Every event is stored as a clean Markdown file in <code class="rounded bg-[#22b34f]/10 px-1.5 py-0.5 font-mono text-xs text-[var(--brand-bright)]">src/content/events/</code> — making it effortless for students to add new sessions via PR.
+        </p>
+      </div>
+      <a href={CLUB_META.rssUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary px-4 py-2.5 font-mono text-xs">
+        Subscribe RSS ↗
+      </a>
+    </div>
+
+    <!-- Filter + Search + View toggle -->
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-3 backdrop-blur-xl">
+      <div id="ev-filter-bar" class="flex flex-wrap gap-1.5">
+        {categories.map((cat, i) => (
+          <button
+            type="button"
+            data-cat={cat.key}
+            class:list={[
+              "cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition",
+              i === 0
+                ? "bg-[var(--brand)] text-[#041208]"
+                : "border border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--brand)]/50 hover:text-[var(--text)]",
+            ]}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="flex w-full items-center gap-2 sm:w-auto">
+        <input
+          id="ev-search-input"
+          type="search"
+          placeholder="Search title or venue..."
+          class="w-full rounded-full border border-[var(--border)] bg-[var(--bg-elev)] px-4 py-1.5 text-sm text-[var(--text)] placeholder:text-[var(--text-dim)] focus:border-[var(--brand)] focus:outline-none sm:w-56"
+        />
+        <div class="inline-flex shrink-0 rounded-full border border-[var(--border)] bg-[var(--bg-elev)] p-0.5 font-mono text-[0.7rem]">
+          <button type="button" data-view="grid" class="view-toggle-btn cursor-pointer rounded-full bg-[var(--brand)] px-3 py-1 font-bold text-[#041208]">Grid</button>
+          <button type="button" data-view="timeline" class="view-toggle-btn cursor-pointer rounded-full px-3 py-1 text-[var(--text-muted)]">Timeline</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 flex items-center justify-between px-1 font-mono text-xs text-[var(--text-dim)]">
+      <span id="ev-count-label">Showing {events.length} of {events.length} events</span>
+      <span class="hidden sm:inline">Tip: switch to Timeline for chronological view</span>
+    </div>
+
+    <!-- Events container -->
+    <div id="ev-grid-container" class="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {events.map((ev) => (
+        <a
+          href={`${base}/events/${ev.id}`}
+          data-event-item
+          data-cat={ev.data.category}
+          data-search={`${ev.data.title} ${ev.data.venue} ${ev.data.summary} ${ev.data.displayDate}`.toLowerCase()}
+          class="glass-card spotlight-card card-accent-line group flex flex-col rounded-2xl p-6 hover:-translate-y-1"
+          style={`--accent-line: ${accentHex(ev.data.category)};`}
+        >
+          {ev.data.poster && (
+            <div class="mb-4 overflow-hidden rounded-xl border border-[var(--border)]">
+              <img src={`${base}${ev.data.poster}`} alt={ev.data.title} class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
+            </div>
+          )}
+          <div class="flex items-center justify-between gap-2">
+            <span
+              class:list={[
+                "rounded-full border px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold",
+                ev.data.category === "ai"
+                  ? "border-[#e0b26d]/35 bg-[#b85f4d]/18 text-[#f0c987]"
+                  : ev.data.category === "linux"
+                    ? "border-[#38bdf8]/35 bg-[#0ea5e9]/15 text-[#38bdf8]"
+                    : "border-[#22b34f]/30 bg-[#22b34f]/14 text-[var(--brand-bright)]",
+              ]}
+            >
+              {ev.data.categoryLabel}
+            </span>
+            <span class="font-mono text-[0.72rem] text-[var(--text-dim)]">{ev.data.displayDate}</span>
+          </div>
+          <h2 class="mt-3.5 text-xl font-bold text-[var(--text)] transition-colors group-hover:text-[var(--brand-bright)]">
+            {ev.data.title}
+          </h2>
+          <p class="mt-2 flex-1 text-sm text-[var(--text-muted)]">{ev.data.summary}</p>
+          <div class="mt-5 flex items-center justify-between border-t border-[var(--border)] pt-3.5 text-xs text-[var(--text-dim)]">
+            <span class="truncate pr-2">{ev.data.venue} · {ev.data.time}</span>
+            <span class="shrink-0 font-semibold text-[var(--brand-bright)] transition-transform group-hover:translate-x-0.5">Details →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div id="ev-empty" class="mt-8 hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] py-12 text-center">
+      <p class="text-sm text-[var(--text-muted)]">No events match your search.</p>
+      <button type="button" id="ev-reset-btn" class="btn-secondary mt-4 cursor-pointer px-4 py-2 text-xs">
+        Reset filters
+      </button>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  document.addEventListener("astro:page-load", () => {
+    const filterBar = document.getElementById("ev-filter-bar");
+    const searchInput = document.getElementById("ev-search-input");
+    const container = document.getElementById("ev-grid-container");
+    const empty = document.getElementById("ev-empty");
+    const countLabel = document.getElementById("ev-count-label");
+    const resetBtn = document.getElementById("ev-reset-btn");
+    if (!filterBar || !container) return;
+
+    const params = new URLSearchParams(window.location.search);
+    let activeCat = params.get("cat") || "all";
+    let query = "";
+
+    const items = Array.from(container.querySelectorAll("[data-event-item]"));
+
+    function setCatStyles() {
+      filterBar.querySelectorAll("button").forEach((b) => {
+        const active = b.dataset.cat === activeCat;
+        b.className = active
+          ? "cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition bg-[var(--brand)] text-[#041208]"
+          : "cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition border border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--brand)]/50 hover:text-[var(--text)]";
+      });
+    }
+
+    function apply() {
+      let visible = 0;
+      items.forEach((el) => {
+        const matchCat = activeCat === "all" || el.dataset.cat === activeCat;
+        const matchQ = !query || (el.dataset.search || "").includes(query);
+        const show = matchCat && matchQ;
+        el.classList.toggle("hidden", !show);
+        if (show) visible++;
+      });
+      if (countLabel) countLabel.textContent = `Showing ${visible} of ${items.length} events`;
+      empty?.classList.toggle("hidden", visible > 0);
+    }
+
+    filterBar.querySelectorAll("button").forEach((btn) => {
+      btn.onclick = () => {
+        activeCat = btn.dataset.cat || "all";
+        setCatStyles();
+        const url = new URL(window.location.href);
+        if (activeCat === "all") url.searchParams.delete("cat");
+        else url.searchParams.set("cat", activeCat);
+        history.replaceState({}, "", url);
+        apply();
+      };
+    });
+
+    if (searchInput) {
+      searchInput.oninput = () => {
+        query = searchInput.value.trim().toLowerCase();
+        apply();
+      };
+    }
+
+    if (resetBtn) {
+      resetBtn.onclick = () => {
+        activeCat = "all";
+        query = "";
+        if (searchInput) searchInput.value = "";
+        setCatStyles();
+        apply();
+      };
+    }
+
+    document.querySelectorAll(".view-toggle-btn").forEach((btn) => {
+      btn.onclick = () => {
+        const mode = btn.dataset.view;
+        document.querySelectorAll(".view-toggle-btn").forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? "view-toggle-btn cursor-pointer rounded-full bg-[var(--brand)] px-3 py-1 font-bold text-[#041208]"
+            : "view-toggle-btn cursor-pointer rounded-full px-3 py-1 text-[var(--text-muted)]";
+        });
+        if (mode === "timeline") {
+          container.className = "ev-timeline-mode mt-4 ml-2 flex flex-col gap-5 border-l-2 border-[var(--brand)]/40 pl-7";
+        } else {
+          container.className = "mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3";
+        }
+      };
+    });
+
+    setCatStyles();
+    apply();
+  });
+</script>

@@ -1,0 +1,236 @@
+---
+import { getCollection } from "astro:content";
+import { TEAM_MEMBERS, SOCIAL_LINKS, CLUB_META } from "../data/club";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const events = (await getCollection("events")).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const resources = (await getCollection("resources")).sort((a, b) => a.data.order - b.data.order);
+
+const items = [
+  { group: "Pages", icon: "⌂", label: "Home", sub: "Landing & interactive terminal", href: `${base}/`, keywords: "home index start" },
+  { group: "Pages", icon: "◈", label: "Events & Timeline", sub: `All ${events.length} workshops & meetups`, href: `${base}/events`, keywords: "events workshops talks timeline" },
+  { group: "Pages", icon: "▤", label: "Learning Resources", sub: "Beginner tracks & checklists", href: `${base}/resources`, keywords: "guides tracks learn docs" },
+  { group: "Pages", icon: "◎", label: "Team & Organisers", sub: `${TEAM_MEMBERS.length} builders across campus`, href: `${base}/team`, keywords: "team members people organisers" },
+  { group: "Pages", icon: "◩", label: "Branding & Assets", sub: "Interactive emblem, SVG, PNG & colors", href: `${base}/branding`, keywords: "brand logo colors svg" },
+  { group: "Pages", icon: "→", label: "Join & FAQ", sub: "How to join FOSS Club GECS", href: `${base}/join`, keywords: "join faq community telegram matrix" },
+  { group: "Actions", icon: "◐", label: "Toggle Light / Dark Theme", sub: "Switch visual appearance", action: "theme", keywords: "theme dark light mode" },
+  { group: "Actions", icon: "✦", label: "Trigger Party Confetti", sub: "Celebrate open source in brand colors", action: "confetti", keywords: "party confetti fun easter egg" },
+  { group: "Actions", icon: "⧉", label: "Copy Telegram Link", sub: "t.me/fossclubgecsheikhpura", action: "copy", value: "https://t.me/fossclubgecsheikhpura", keywords: "copy telegram invite" },
+  { group: "Actions", icon: "⧉", label: "Copy Matrix Handle", sub: "@fossclubgecsheikhpura:matrix.org", action: "copy", value: "@fossclubgecsheikhpura:matrix.org", keywords: "copy matrix handle chat" },
+  { group: "Actions", icon: "↗", label: "Open FOSS United Chapter", sub: CLUB_META.chapterUrl, href: CLUB_META.chapterUrl, external: true, keywords: "foss united chapter external" },
+  { group: "Actions", icon: "↗", label: "Open GitHub Repository", sub: "github.com/fossism/fossclubgecsheikhpura-site", href: "https://github.com/fossism/fossclubgecsheikhpura-site", external: true, keywords: "github source code repo pr" },
+  { group: "Actions", icon: "↗", label: "Events RSS Feed", sub: CLUB_META.rssUrl, href: CLUB_META.rssUrl, external: true, keywords: "rss feed subscribe" },
+  ...events.map((ev) => ({
+    group: "Events",
+    icon: "●",
+    label: ev.data.title,
+    sub: `${ev.data.displayDate} · ${ev.data.venue}`,
+    href: `${base}/events/${ev.id}`,
+    keywords: `${ev.data.categoryLabel} ${ev.data.venue} ${ev.data.displayDate}`,
+  })),
+  ...resources.map((r) => ({
+    group: "Resources",
+    icon: "▸",
+    label: r.data.title,
+    sub: `${r.data.code} · ${r.data.difficulty}`,
+    href: `${base}/resources/${r.id}`,
+    keywords: `${r.data.category} ${r.data.difficulty} guide`,
+  })),
+  ...TEAM_MEMBERS.map((m) => ({
+    group: "Team",
+    icon: "@",
+    label: m.name,
+    sub: `${m.role} · @${m.handle}`,
+    href: m.profileUrl,
+    external: true,
+    keywords: `${m.role} ${m.handle}`,
+  })),
+  ...SOCIAL_LINKS.map((s) => ({
+    group: "Socials",
+    icon: "↗",
+    label: s.name,
+    sub: s.handle,
+    href: s.url,
+    external: true,
+    keywords: s.label,
+  })),
+];
+---
+
+<div
+  id="cmdk-backdrop"
+  class="fixed inset-0 z-[180] hidden items-start justify-center bg-black/72 px-4 pt-[11vh] backdrop-blur-md"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Command palette"
+>
+  <div class="w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card-solid)] shadow-[0_36px_100px_-18px_rgba(0,0,0,0.94)]">
+    <div class="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3.5">
+      <svg class="h-4 w-4 shrink-0 text-[var(--brand-bright)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+      <input
+        id="cmdk-input"
+        type="text"
+        placeholder="Jump to events, resources, team, or actions..."
+        class="w-full bg-transparent text-sm text-[var(--text)] placeholder:text-[var(--text-dim)] focus:outline-none"
+        autocomplete="off"
+      />
+      <kbd class="rounded border border-[var(--border-strong)] px-1.5 py-0.5 font-mono text-[0.68rem] text-[var(--text-dim)]">ESC</kbd>
+    </div>
+    <ul id="cmdk-list" class="max-h-[55vh] overflow-y-auto p-2"></ul>
+    <div class="flex items-center justify-between border-t border-[var(--border)] px-4 py-2 font-mono text-[0.68rem] text-[var(--text-dim)]">
+      <span>↑↓ Navigate · ↵ Select · ESC Close</span>
+      <span id="cmdk-count" class="text-[var(--brand-bright)]">fossctl palette</span>
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ items }}>
+  (() => {
+    let selectedIndex = 0;
+    let filtered = items.slice(0, 14);
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function render(scrollActive) {
+      const list = document.getElementById("cmdk-list");
+      const count = document.getElementById("cmdk-count");
+      if (!list) return;
+      if (count) count.textContent = `${filtered.length} result${filtered.length === 1 ? "" : "s"}`;
+      if (filtered.length === 0) {
+        list.innerHTML = `<li class="px-4 py-10 text-center text-sm text-[var(--text-muted)]">No matching commands found. Try <span class="font-mono text-[var(--brand-bright)]">confetti</span> or <span class="font-mono text-[var(--brand-bright)]">linux</span>.</li>`;
+        return;
+      }
+      list.innerHTML = filtered
+        .map(
+          (item, i) => `
+          <li>
+            <button
+              type="button"
+              data-idx="${i}"
+              class="flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition ${
+                i === selectedIndex
+                  ? "bg-[var(--brand-soft)] text-[var(--text)] ring-1 ring-[var(--brand)]/40"
+                  : "text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text)]"
+              }"
+            >
+              <span class="flex min-w-0 items-center gap-3">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-elev)] font-mono text-xs text-[var(--brand-bright)]">${esc(item.icon || "•")}</span>
+                <span class="min-w-0">
+                  <span class="block truncate text-sm font-semibold text-[var(--text)]">${esc(item.label)}</span>
+                  <span class="block truncate font-mono text-[0.71rem] text-[var(--text-dim)]">${esc(item.sub)}</span>
+                </span>
+              </span>
+              <span class="shrink-0 rounded-full border border-[var(--border)] px-2 py-0.5 font-mono text-[0.65rem] text-[var(--text-muted)]">${esc(item.group)}</span>
+            </button>
+          </li>`
+        )
+        .join("");
+
+      list.querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => execute(filtered[Number(btn.dataset.idx)]);
+        btn.onmouseenter = () => {
+          selectedIndex = Number(btn.dataset.idx);
+        };
+      });
+
+      if (scrollActive) {
+        const activeBtn = list.querySelector(`[data-idx="${selectedIndex}"]`);
+        activeBtn?.scrollIntoView({ block: "nearest" });
+      }
+    }
+
+    function execute(item) {
+      if (!item) return;
+      close();
+      if (item.action === "theme") {
+        window.fossToggleTheme?.();
+      } else if (item.action === "confetti") {
+        window.fossConfetti?.();
+        window.fossToast?.("🎉 Open source party mode!");
+      } else if (item.action === "copy") {
+        navigator.clipboard?.writeText(item.value);
+        window.fossToast?.(`Copied ${item.value}`);
+      } else if (item.external) {
+        window.open(item.href, "_blank", "noopener,noreferrer");
+      } else if (item.href) {
+        window.location.href = item.href;
+      }
+    }
+
+    function open() {
+      const backdrop = document.getElementById("cmdk-backdrop");
+      const input = document.getElementById("cmdk-input");
+      if (!backdrop || !input) return;
+      backdrop.classList.remove("hidden");
+      backdrop.classList.add("flex");
+      input.value = "";
+      selectedIndex = 0;
+      filtered = items.slice(0, 14);
+      render(false);
+      setTimeout(() => input.focus(), 10);
+    }
+
+    function close() {
+      const backdrop = document.getElementById("cmdk-backdrop");
+      if (!backdrop) return;
+      backdrop.classList.add("hidden");
+      backdrop.classList.remove("flex");
+    }
+
+    window.fossOpenCmdK = open;
+
+    if (!window.__fossCmdKKeyBound) {
+      window.__fossCmdKKeyBound = true;
+      document.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          const backdrop = document.getElementById("cmdk-backdrop");
+          if (backdrop && !backdrop.classList.contains("hidden")) close();
+          else open();
+          return;
+        }
+        const backdrop = document.getElementById("cmdk-backdrop");
+        if (!backdrop || backdrop.classList.contains("hidden")) return;
+        if (e.key === "Escape") {
+          close();
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          selectedIndex = (selectedIndex + 1) % Math.max(1, filtered.length);
+          render(true);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          selectedIndex = (selectedIndex - 1 + Math.max(1, filtered.length)) % Math.max(1, filtered.length);
+          render(true);
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          execute(filtered[selectedIndex]);
+        }
+      });
+    }
+
+    document.addEventListener("astro:page-load", () => {
+      const backdrop = document.getElementById("cmdk-backdrop");
+      const input = document.getElementById("cmdk-input");
+      if (backdrop) {
+        backdrop.onclick = (e) => {
+          if (e.target === backdrop) close();
+        };
+      }
+      if (input) {
+        input.oninput = () => {
+          const q = input.value.trim().toLowerCase();
+          filtered = !q
+            ? items.slice(0, 14)
+            : items.filter((item) => `${item.label} ${item.sub} ${item.group} ${item.keywords || ""}`.toLowerCase().includes(q)).slice(0, 20);
+          selectedIndex = 0;
+          render(false);
+        };
+      }
+    });
+  })();
+</script>

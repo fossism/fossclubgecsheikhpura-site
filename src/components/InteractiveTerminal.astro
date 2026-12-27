@@ -1,0 +1,294 @@
+---
+import { getCollection } from "astro:content";
+import { TEAM_MEMBERS, SOCIAL_LINKS, CLUB_META } from "../data/club";
+
+const events = (await getCollection("events")).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const resources = (await getCollection("resources")).sort((a, b) => a.data.order - b.data.order);
+
+const payload = {
+  events: events.slice(0, 5).map((e) => ({ title: e.data.title, date: e.data.displayDate, slug: e.id })),
+  resources: resources.map((r) => ({ code: r.data.code, title: r.data.title, slug: r.id })),
+  eventCount: events.length,
+  teamCount: TEAM_MEMBERS.length,
+  coreCount: TEAM_MEMBERS.filter((m) => m.group === "core").length,
+  designCount: TEAM_MEMBERS.filter((m) => m.group === "design").length,
+  socials: SOCIAL_LINKS.map((s) => ({ name: s.name, handle: s.handle, url: s.url })),
+  college: CLUB_META.college,
+  established: CLUB_META.established,
+  base: import.meta.env.BASE_URL.replace(/\/$/, ""),
+};
+---
+
+<div class="relative overflow-hidden rounded-2xl border border-white/15 bg-[#060a0e]/95 font-mono text-[#d6e7dc] shadow-[0_30px_90px_-22px_rgba(0,0,0,0.96),0_0_0_1px_rgba(34,179,79,0.2)] backdrop-blur-xl">
+  <!-- Subtle CRT scanlines -->
+  <div class="terminal-scanlines pointer-events-none absolute inset-0 z-10 opacity-70" aria-hidden="true"></div>
+
+  <!-- Window chrome -->
+  <div class="relative z-20 flex items-center justify-between border-b border-white/10 bg-white/[0.035] px-4 py-2.5 text-[0.72rem] text-[#8ea295]">
+    <div class="flex items-center gap-1.5" aria-hidden="true">
+      <span class="h-2.5 w-2.5 rounded-full bg-[#ef4444]"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-[#f59e0b]"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-[#22c55e]"></span>
+    </div>
+    <span class="truncate px-2">fossctl@gec-sheikhpura — zsh</span>
+    <span class="inline-flex items-center gap-1.5 rounded bg-[#22b34f]/15 px-1.5 py-0.5 text-[0.63rem] text-[#4ade80]">
+      <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-[#4ade80]"></span>
+      LIVE
+    </span>
+  </div>
+
+  <!-- Output -->
+  <div id="hero-term-output" class="relative z-20 h-[276px] overflow-y-auto p-4 text-[0.78rem] leading-relaxed" aria-live="polite"></div>
+
+  <!-- Input -->
+  <form id="hero-term-form" class="relative z-20 flex items-center gap-2 border-t border-white/10 bg-white/[0.025] px-4 py-2.5" autocomplete="off">
+    <span class="font-bold text-[#4ade80]">❯</span>
+    <input
+      id="hero-term-input"
+      type="text"
+      placeholder="help | events | cowsay hi | matrix | party"
+      aria-label="Interactive club terminal command input"
+      class="w-full bg-transparent text-[0.79rem] text-[#f3f8f4] placeholder:text-[#5d7065] focus:outline-none"
+    />
+  </form>
+
+  <!-- Quick chips -->
+  <div class="relative z-20 flex flex-wrap gap-1.5 px-4 pb-3.5 pt-1">
+    {["neofetch", "events", "resources", "cowsay", "matrix", "party", "sudo join", "clear"].map((cmd) => (
+      <button
+        type="button"
+        data-term-cmd={cmd}
+        class="cursor-pointer rounded-full border border-[#22b34f]/30 bg-[#22b34f]/10 px-2.5 py-0.5 text-[0.68rem] text-[#86efac] transition hover:-translate-y-0.5 hover:border-[#4ade80]/60 hover:bg-[#22b34f]/24"
+      >
+        {cmd}
+      </button>
+    ))}
+  </div>
+</div>
+
+<script is:inline define:vars={{ payload }}>
+  document.addEventListener("astro:page-load", () => {
+    const out = document.getElementById("hero-term-output");
+    const form = document.getElementById("hero-term-form");
+    const input = document.getElementById("hero-term-input");
+    if (!out || !form || !input) return;
+
+    const history = [];
+    let histIdx = 0;
+
+    const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const print = (lines) => {
+      lines.forEach((html) => {
+        const div = document.createElement("div");
+        div.className = "mb-1 whitespace-pre-wrap break-words";
+        div.innerHTML = html;
+        out.appendChild(div);
+      });
+      out.scrollTop = out.scrollHeight;
+    };
+
+    const routes = {
+      home: "/",
+      events: "/events",
+      resources: "/resources",
+      team: "/team",
+      branding: "/branding",
+      brand: "/branding",
+      join: "/join",
+    };
+
+    const goTo = (path, label) => {
+      setTimeout(() => {
+        window.location.href = `${payload.base}${path}`;
+      }, 420);
+      return [`<span class="text-[#4ade80]">[ok]</span> navigating to <span class="text-[#e0b26d]">${esc(label)}</span> ...`];
+    };
+
+    const cmds = {
+      help: () => [
+        `<span class="text-[#38bdf8]">available commands:</span>`,
+        `  neofetch      — club system info`,
+        `  events        — latest ${payload.eventCount} sessions (clickable!)`,
+        `  resources     — ${payload.resources.length} interactive starter tracks`,
+        `  team          — ${payload.teamCount} organisers &amp; volunteers`,
+        `  socials       — Telegram, Matrix, Mastodon...`,
+        `  brand         — official FOSS Club palette`,
+        `  open &lt;page&gt;   — events | resources | team | brand | join`,
+        `  ls            — list club sections`,
+        `  cat README.md — read club mission`,
+        `  cowsay &lt;msg&gt;  — mascot says hi`,
+        `  matrix        — run a quick green rain`,
+        `  party         — fire confetti burst 🎉`,
+        `  sudo join     — open onboarding page`,
+        `  theme         — toggle dark / light`,
+        `  clear         — clear terminal`,
+      ],
+      neofetch: () => [
+        `<span class="text-[#4ade80]">▄█ █▄</span>  <span class="font-bold text-[#f3f8f4]">FOSS Club @ GEC Sheikhpura</span>`,
+        `<span class="text-[#22b34f]">█▄ ▄█</span>  ──────────────────────────`,
+        `  <span class="text-[#38bdf8]">Est:</span>      ${esc(payload.established)}`,
+        `  <span class="text-[#38bdf8]">Location:</span> Sheikhpura, Bihar (25.13°N)`,
+        `  <span class="text-[#38bdf8]">Stack:</span>    Astro 7 + Tailwind v4 + MD`,
+        `  <span class="text-[#38bdf8]">Chapter:</span>  FOSS United Affiliated`,
+        `  <span class="text-[#38bdf8]">Metrics:</span>  ${payload.eventCount} events · ${payload.teamCount} builders`,
+        `  <span class="text-[#38bdf8]">License:</span>  CC-BY-SA 4.0`,
+      ],
+      events: () => [
+        `<span class="text-[#38bdf8]">latest sessions (${payload.eventCount} total):</span>`,
+        ...payload.events.map(
+          (e) =>
+            `  • <span class="text-[#e0b26d]">${esc(e.date)}</span>  <a href="${payload.base}/events/${esc(e.slug)}" class="underline decoration-[#4ade80]/50 underline-offset-2 hover:text-[#4ade80]">${esc(e.title)}</a>`
+        ),
+        `  <a href="${payload.base}/events" class="text-[#4ade80] hover:underline">→ open full /events archive</a>`,
+      ],
+      resources: () => [
+        `<span class="text-[#38bdf8]">starter tracks (${payload.resources.length}):</span>`,
+        ...payload.resources.map(
+          (r) =>
+            `  <span class="text-[#e0b26d]">${esc(r.code)}</span> <a href="${payload.base}/resources/${esc(r.slug)}" class="underline decoration-[#4ade80]/50 underline-offset-2 hover:text-[#4ade80]">${esc(r.title)}</a>`
+        ),
+      ],
+      team: () => [
+        `<span class="text-[#38bdf8]">organisers (${payload.teamCount}):</span>`,
+        `  Core Team  : ${payload.coreCount}`,
+        `  Design     : ${payload.designCount}`,
+        `  Volunteers : ${payload.teamCount - payload.coreCount - payload.designCount}`,
+        `  <a href="${payload.base}/team" class="text-[#4ade80] hover:underline">→ meet everyone at /team</a>`,
+      ],
+      socials: () => [
+        `<span class="text-[#38bdf8]">channels:</span>`,
+        ...payload.socials.map(
+          (s) =>
+            `  <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="text-[#86efac] hover:underline">${esc(s.name.padEnd(10))}</a> <span class="text-[#9bad9f]">${esc(s.handle)}</span>`
+        ),
+      ],
+      brand: () => [
+        `<span class="text-[#38bdf8]">brand palette:</span>`,
+        `  <span style="color:#22b34f">██</span> FOSS Green        #22B34F`,
+        `  <span style="color:#4ade80">██</span> Terminal Lime     #4ADE80`,
+        `  <span style="color:#b85f4d">██</span> Bihar Terracotta  #B85F4D`,
+        `  <span style="color:#e0b26d">██</span> Warm Ochre        #E0B26D`,
+        `  <a href="${payload.base}/branding" class="text-[#4ade80] hover:underline">→ open /branding manual</a>`,
+      ],
+      ls: () => [
+        `<span class="text-[#38bdf8]">events/</span>  <span class="text-[#38bdf8]">resources/</span>  <span class="text-[#38bdf8]">team/</span>  <span class="text-[#38bdf8]">branding/</span>  <span class="text-[#38bdf8]">join/</span>  README.md`,
+      ],
+      "cat readme.md": () => [
+        `<span class="text-[#4ade80]"># FOSS Club — GEC Sheikhpura</span>`,
+        `Build openly. Ship in public.`,
+        `Free student-led workshops on Linux, Git, GSoC,`,
+        `and Digital Commons across Bihar.`,
+      ],
+      pwd: () => [`/home/student/fossclub-gec-sheikhpura`],
+      whoami: () => [`future open-source maintainer from Bihar. Welcome home.`],
+      "uname -a": () => [`FOSS-OS 2026.12 gec-sheikhpura #1 SMP Bihar x86_64 GNU/Linux`],
+      date: () => [new Date().toString()],
+      history: () => history.length ? history.map((h, i) => `  ${String(i + 1).padStart(2)}  ${esc(h)}`) : [`(empty)`],
+      cowsay: (arg) => {
+        const msg = arg ? arg.slice(0, 28) : "Ship in public!";
+        const line = "─".repeat(msg.length + 2);
+        return [
+          ` ┌${line}┐`,
+          ` │ <span class="text-[#e0b26d]">${esc(msg)}</span> │`,
+          ` └${line}┘`,
+          `     \\   <span class="text-[#86efac]">▄█</span><span class="text-[#4ade80]">█▄</span>`,
+          `      \\  <span class="text-[#22b34f]">█▄</span><span class="text-[#86efac]">▄█</span>  (foss mascot)`,
+        ];
+      },
+      party: () => {
+        window.fossConfetti?.();
+        window.fossToast?.("🎉 Open source party mode!");
+        return [`<span class="text-[#4ade80]">[party]</span> launched confetti in FOSS brand colors!`];
+      },
+      confetti: () => cmds.party(),
+      matrix: () => {
+        const glyphs = "01アイウエオカキFOSSBIHARλ⌘";
+        const rows = Array.from({ length: 6 }, () =>
+          `<span class="text-[#22b34f]/90">${Array.from({ length: 34 }, () => glyphs[Math.floor(Math.random() * glyphs.length)]).join("")}</span>`
+        );
+        return [...rows, `<span class="text-[#4ade80]">wake up, builder. the repo awaits.</span>`];
+      },
+      "sudo join": () => goTo("/join", "/join"),
+      theme: () => {
+        window.fossToggleTheme?.();
+        return [`<span class="text-[#4ade80]">[ok]</span> toggled color scheme.`];
+      },
+    };
+
+    const cmdNames = [...Object.keys(cmds), "open ", "cd ", "echo ", "clear"];
+
+    function run(raw) {
+      const trimmed = raw.trim();
+      if (!trimmed) return;
+      const lower = trimmed.toLowerCase();
+      history.push(trimmed);
+      histIdx = history.length;
+
+      if (lower === "clear") {
+        out.innerHTML = "";
+        print([`<span class="text-[#6f8276]">terminal cleared. type 'help' to begin.</span>`]);
+        return;
+      }
+
+      print([`<span class="text-[#4ade80]">student@gecs</span>:<span class="text-[#38bdf8]">~/foss</span>$ ${esc(trimmed)}`]);
+
+      if (lower.startsWith("echo ")) {
+        print([esc(trimmed.slice(5))]);
+        return;
+      }
+      if (lower.startsWith("cowsay ")) {
+        print(cmds.cowsay(trimmed.slice(7)));
+        return;
+      }
+      if (lower.startsWith("open ") || lower.startsWith("cd ")) {
+        const target = lower.split(/\s+/)[1]?.replace(/^\//, "");
+        if (target && routes[target]) print(goTo(routes[target], routes[target]));
+        else print([`<span class="text-[#f87171]">open:</span> unknown route '${esc(target || "")}' (try: ${Object.keys(routes).join(", ")})`]);
+        return;
+      }
+
+      if (cmds[lower]) print(cmds[lower]());
+      else print([`<span class="text-[#f87171]">zsh:</span> command not found: ${esc(trimmed)} (try <span class="text-[#e0b26d]">help</span>)`]);
+    }
+
+    out.innerHTML = "";
+    print([
+      `<span class="text-[#4ade80]">student@gecs</span>:<span class="text-[#38bdf8]">~/foss</span>$ ./fossctl neofetch`,
+      ...cmds.neofetch(),
+      `<span class="text-[#6f8276]">hint: try Tab, ↑ history, <span class="text-[#e0b26d]">cowsay</span>, <span class="text-[#e0b26d]">matrix</span>, or ⌘K</span>`,
+    ]);
+
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      run(input.value);
+      input.value = "";
+    };
+
+    input.onkeydown = (e) => {
+      if (e.key === "ArrowUp" && history.length) {
+        e.preventDefault();
+        histIdx = Math.max(0, histIdx - 1);
+        input.value = history[histIdx] || "";
+      } else if (e.key === "ArrowDown" && history.length) {
+        e.preventDefault();
+        histIdx = Math.min(history.length, histIdx + 1);
+        input.value = history[histIdx] || "";
+      } else if (e.key === "Tab") {
+        e.preventDefault();
+        const val = input.value.trim().toLowerCase();
+        if (val.startsWith("open ") || val.startsWith("cd ")) {
+          const [verb, partial = ""] = val.split(/\s+/);
+          const match = Object.keys(routes).find((r) => r.startsWith(partial));
+          if (match) input.value = `${verb} ${match}`;
+        } else {
+          const match = cmdNames.find((c) => c.startsWith(val));
+          if (match) input.value = match;
+        }
+      }
+    };
+
+    document.querySelectorAll("[data-term-cmd]").forEach((btn) => {
+      btn.onclick = () => run(btn.getAttribute("data-term-cmd") || "");
+    });
+  });
+</script>

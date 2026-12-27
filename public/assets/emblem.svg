@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="FOSS Club GEC Sheikhpura Emblem">
+  <!-- Top-left dark tile with joyful wide smile -->
+  <path d="M12 12H64V64H36C22.745 64 12 53.255 12 40V12Z" fill="#1E1E1E" />
+  <path d="M24 38C24 46.837 31.163 54 40 54C48.837 54 56 46.837 56 38H24Z" fill="#FFFFFF" />
+  <!-- Top-right green tile with happy closed eyes -->
+  <path d="M64 12H116V40C116 53.255 105.255 64 92 64H64V12Z" fill="#22B34F" />
+  <path d="M74 36C74 31.582 77.582 28 82 28C86.418 28 90 31.582 90 36" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" />
+  <path d="M94 36C94 31.582 97.582 28 102 28C106.418 28 110 31.582 110 36" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" />
+  <!-- Bottom-left green tile with curious eyes -->
+  <path d="M12 64H40C53.255 64 64 74.745 64 88V116H12V64Z" fill="#22B34F" />
+  <circle cx="29" cy="87" r="6" fill="#FFFFFF" />
+  <circle cx="47" cy="87" r="6" fill="#FFFFFF" />
+  <!-- Bottom-right dark tile with friendly line smile -->
+  <path d="M64 64H116V116H88C74.745 116 64 105.255 64 92V64Z" fill="#1E1E1E" />
+  <path d="M78 88C78 96.837 83.82 104 91 104C98.18 104 104 96.837 104 88" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+</svg>
