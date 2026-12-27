@@ -18,6 +18,11 @@ const allEvents = (await getCollection("events"))
   .sort((a, b) => b.data.date.localeCompare(a.data.date));
 const related = allEvents.filter((e) => e.data.category === event.data.category).slice(0, 2);
 const suggestions = related.length ? related : allEvents.slice(0, 2);
+const posterSrc = event.data.poster
+  ? event.data.poster.startsWith("http")
+    ? event.data.poster
+    : `${base}${event.data.poster}`
+  : "";
 ---
 
 <BaseLayout title={`${event.data.title} — FOSS Club GEC Sheikhpura`} description={event.data.summary}>
@@ -65,11 +70,12 @@ const suggestions = related.length ? related : allEvents.slice(0, 2);
       </div>
     </header>
 
-    {event.data.poster && (
-      <div class="mt-10 overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-3">
+    {posterSrc && (
+      <div class="mt-10 overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-white p-3">
         <img
-          src={`${base}${event.data.poster}`}
+          src={posterSrc}
           alt={`${event.data.title} poster`}
+          referrerpolicy="no-referrer"
           class="mx-auto max-h-[540px] w-auto rounded-2xl object-contain"
         />
       </div>

@@ -8,6 +8,7 @@ category: "foss"
 categoryLabel: "FOSS Basics"
 summary: "Combined beginner session unpacking Free and Open Source Software, competitive programming fundamentals, and how the Internet actually works beneath your browser."
 fossUnitedUrl: "https://fossunited.org/c/gec-sheikhpura/introduction-to-foss-and-internet"
+poster: "https://fossunited.org/files/llllllllllll.jpg"
 featured: false
 highlights:
   - "Core philosophy of Free & Open Source Software"

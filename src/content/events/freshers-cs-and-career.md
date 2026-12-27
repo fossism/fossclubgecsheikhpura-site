@@ -8,6 +8,7 @@ category: "gsoc"
 categoryLabel: "GSoC & Careers"
 summary: "Orientation meetup helping incoming first-year students navigate computer science fundamentals, developer tooling, open-source communities, and career pathways."
 fossUnitedUrl: "https://fossunited.org/c/gec-sheikhpura/introduction-to-computer-science-and-career"
+poster: "https://fossunited.org/files/llllllllllll.jpg"
 featured: false
 highlights:
   - "Realistic semester-by-semester roadmap for first-year students"

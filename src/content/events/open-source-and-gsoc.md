@@ -8,6 +8,7 @@ category: "gsoc"
 categoryLabel: "GSoC & Careers"
 summary: "A practical roadmap covering how Google Summer of Code works, choosing open-source organisations, drafting proposals, and landing your first meaningful contribution."
 fossUnitedUrl: "https://fossunited.org/c/gec-sheikhpura/open-source-and-google-summer-of-code"
+poster: "https://fossunited.org/files/llllllllllll.jpg"
 featured: false
 highlights:
   - "End-to-end breakdown of the Google Summer of Code timeline"

@@ -8,6 +8,7 @@ category: "git"
 categoryLabel: "Git & Tools"
 summary: "Our inaugural version-control workshop walking students step by step from git init to sending their very first pull request."
 fossUnitedUrl: "https://fossunited.org/c/gec-sheikhpura/mastering-git-and-github"
+poster: "https://fossunited.org/files/11111111111111.png"
 featured: false
 highlights:
   - "First hands-on Git & GitHub lab of the club"

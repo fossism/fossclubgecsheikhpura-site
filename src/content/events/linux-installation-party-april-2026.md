@@ -8,6 +8,7 @@ category: "linux"
 categoryLabel: "Linux"
 summary: "Guided beginner-friendly installfest helping students safely dual-boot Linux, configure partitions, and get comfortable with open-source desktop environments."
 fossUnitedUrl: "https://fossunited.org/c/gec-sheikhpura/linux-installation-party-april"
+poster: "https://fossunited.org/files/llllllllllll.jpg"
 featured: false
 highlights:
   - "Live USB creation and safe disk backup checklist"

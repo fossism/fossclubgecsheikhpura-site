@@ -19,6 +19,12 @@ function accentHex(cat: string) {
   if (cat === "linux") return "#38bdf8";
   return "#4ade80";
 }
+
+function resolvePoster(poster?: string) {
+  if (!poster) return "https://fossunited.org/files/llllllllllll.jpg";
+  if (poster.startsWith("http://") || poster.startsWith("https://")) return poster;
+  return `${base}${poster}`;
+}
 ---
 
 <BaseLayout title="Events & Workshops — FOSS Club GEC Sheikhpura">
@@ -88,8 +94,17 @@ function accentHex(cat: string) {
           style={`--accent-line: ${accentHex(ev.data.category)};`}
         >
           {ev.data.poster && (
-            <div class="mb-4 overflow-hidden rounded-xl border border-[var(--border)]">
-              <img src={`${base}${ev.data.poster}`} alt={ev.data.title} class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
+            <div class="mb-4 overflow-hidden rounded-xl border border-[var(--border)] bg-white">
+              <img
+                src={resolvePoster(ev.data.poster)}
+                alt={ev.data.title}
+                referrerpolicy="no-referrer"
+                class:list={[
+                  "aspect-[16/9] w-full transition duration-500 group-hover:scale-105",
+                  ev.data.poster.startsWith("/assets/") ? "object-cover object-top" : "object-cover",
+                ]}
+                loading="lazy"
+              />
             </div>
           )}
           <div class="flex items-center justify-between gap-2">
