@@ -339,7 +339,7 @@ function resolvePoster(poster?: string) {
           class="glass-card spotlight-card card-accent-line group flex flex-col rounded-2xl overflow-hidden hover:-translate-y-1.5"
           style={`--accent-line: ${accentHex(ev.data.category)};`}
         >
-          <div class="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border)] bg-white">
+          <div class="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border)] bg-[#060f0b]">
             <img
               src={resolvePoster(ev.data.poster)}
               alt={ev.data.title}
@@ -348,7 +348,7 @@ function resolvePoster(poster?: string) {
               referrerpolicy="no-referrer"
               class:list={[
                 "h-full w-full transition-transform duration-500 group-hover:scale-105",
-                ev.data.poster?.startsWith("/assets/") ? "object-cover object-top" : "object-cover",
+                ev.data.poster === "/assets/event-digital-commons.png" ? "object-cover object-top" : "object-cover",
               ]}
             />
           </div>

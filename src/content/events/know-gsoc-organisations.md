@@ -8,7 +8,7 @@ category: "gsoc"
 categoryLabel: "GSoC & Careers"
 summary: "Deep-dive reviewing previous year GSoC mentoring organisations, their tech stacks, starter issues, and how students can pick the right project early."
 fossUnitedUrl: "https://fossunited.org/c/gec-sheikhpura/know-gsoc-organisations"
-poster: "https://fossunited.org/files/llllllllllll.jpg"
+poster: "/assets/banners/know-gsoc-organisations.png"
 featured: false
 highlights:
   - "Filtering past GSoC organisations by language & interest"

@@ -8,7 +8,7 @@ category: "linux"
 categoryLabel: "Linux"
 summary: "Our very first campus Linux installfest — helping students revive slow laptops with fast, free, and privacy-respecting Linux distributions."
 fossUnitedUrl: "https://fossunited.org/c/gec-sheikhpura/linux-installation-party-2025"
-poster: "https://fossunited.org/files/llllllllllll.jpg"
+poster: "/assets/banners/linux-installation-party-2025.png"
 featured: false
 highlights:
   - "First official Linux installfest hosted at GEC Sheikhpura"

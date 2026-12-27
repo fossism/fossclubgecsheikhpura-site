@@ -8,7 +8,7 @@ category: "gsoc"
 categoryLabel: "GSoC & Careers"
 summary: "Auditorium session introducing fellowships, internships, grants, remote engineering roles, and real career momentum built through public contributions."
 fossUnitedUrl: "https://fossunited.org/c/gec-sheikhpura/career-opportunities-in-the-open-source"
-poster: "https://fossunited.org/files/llllllllllll.jpg"
+poster: "/assets/banners/career-opportunities-open-source.png"
 featured: false
 highlights:
   - "Beyond GSoC: LFX, Outreachy, Season of Docs & FOSS United Grants"

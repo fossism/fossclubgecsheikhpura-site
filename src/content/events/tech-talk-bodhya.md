@@ -8,7 +8,7 @@ category: "ai"
 categoryLabel: "AI & Commons"
 summary: "Community talk exploring the fast-shifting technology landscape, community-led learning, and how builders adapt through open ecosystems alongside BODHYA."
 fossUnitedUrl: "https://fossunited.org/c/gec-sheikhpura/changing-tech-and-bodhya-community"
-poster: "https://fossunited.org/files/llllllllllll.jpg"
+poster: "/assets/banners/tech-talk-bodhya.png"
 featured: false
 highlights:
   - "Navigating fast-moving AI & software engineering shifts"

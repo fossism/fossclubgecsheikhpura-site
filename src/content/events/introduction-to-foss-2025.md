@@ -8,7 +8,7 @@ category: "foss"
 categoryLabel: "FOSS Basics"
 summary: "The kickoff session that launched FOSS Club GEC Sheikhpura — introducing Free and Open Source Software, community ethos, and collaborative engineering."
 fossUnitedUrl: "https://fossunited.org/c/gec-sheikhpura/introduction-to-foss"
-poster: "https://fossunited.org/files/llllllllllll.jpg"
+poster: "/assets/banners/introduction-to-foss-2025.png"
 featured: false
 highlights:
   - "Inaugural session of FOSS Club, GEC Sheikhpura"
