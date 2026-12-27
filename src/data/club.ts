@@ -112,23 +112,6 @@ export const BRAND_SWATCHES: BrandSwatch[] = [
   { name: "Warm Ochre", token: "--accent-ochre", hex: "#E0B26D", rgb: "224, 178, 109", usage: "Editorial highlights paired with terracotta" },
 ];
 
-export const MARQUEE_ITEMS = [
-  "LINUX",
-  "GIT & GITHUB",
-  "GSOC ROADMAP",
-  "OPEN SOURCE",
-  "DIGITAL COMMONS",
-  "AGENTIC AI",
-  "BODHYA",
-  "FOSS UNITED",
-  "MATRIX",
-  "MASTODON",
-  "PYTHON",
-  "RUST",
-  "SELF-HOSTING",
-  "SHEIKHPURA · BIHAR",
-];
-
 export const CLUB_TIMELINE = [
   {
     date: "August 2025",

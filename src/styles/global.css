@@ -366,26 +366,6 @@
   animation: pulse-ring 2.2s ease-in-out infinite;
 }
 
-/* Infinite marquee */
-@keyframes marquee-left {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-left 32s linear infinite;
-}
-
-.marquee-wrap:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-.marquee-mask {
-  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-}
-
 /* 3D Poster tilt wrapper */
 .poster-tilt {
   transform-style: preserve-3d;
@@ -694,6 +674,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marquee-track, .status-dot, .ambient-orb { animation: none; }
+  .status-dot, .ambient-orb { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }

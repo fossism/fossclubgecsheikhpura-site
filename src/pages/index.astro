@@ -6,7 +6,6 @@ import HeroEmblemStage from "../components/HeroEmblemStage.astro";
 import MemberAvatar from "../components/MemberAvatar.astro";
 import {
   CLUB_META,
-  MARQUEE_ITEMS,
   PILLARS,
   TEAM_MEMBERS,
   CLUB_TIMELINE,
@@ -93,20 +92,6 @@ function resolvePoster(poster?: string) {
       <div class="relative lg:col-span-5">
         <HeroEmblemStage />
       </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       INFINITE MARQUEE STRIP
-  ========================================================== -->
-  <section class="marquee-wrap marquee-mask border-y border-[var(--border)] bg-[var(--bg-elev)]/60 py-4 overflow-hidden" aria-label="Club focus areas">
-    <div class="marquee-track flex items-center gap-8 font-mono text-xs font-semibold tracking-[0.2em] text-[var(--text-muted)]">
-      {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item) => (
-        <span class="inline-flex items-center gap-8 whitespace-nowrap">
-          <span class="transition-colors hover:text-[var(--brand-bright)]">{item}</span>
-          <span class="h-1.5 w-1.5 rounded-full bg-[var(--brand)]/70"></span>
-        </span>
-      ))}
     </div>
   </section>
 

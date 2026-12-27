@@ -38,7 +38,7 @@ npm run preview  # preview production build locally
 
 ## What's Inside
 
-- **`/`** — Interactive constellation canvas hero with ambient orbs, **high-resolution animated FOSS Club emblem** (cursor-tracking eyes, hover tile split, sheen sweep & confetti bursts), marquee, bento impact grid with a **real 16-month Event Pulse heatmap**, 3D-tilt *Digital Commons & Agentic AI* spotlight, pillars, latest events, resources, team preview, and join banner
+- **`/`** — Interactive constellation canvas hero with ambient orbs, **high-resolution animated FOSS Club emblem** (cursor-tracking eyes, hover tile split, sheen sweep & confetti bursts), bento impact grid with a **real 16-month Event Pulse heatmap**, 3D-tilt *Digital Commons & Agentic AI* spotlight, pillars, latest events with FOSS United banners, resources, team preview with real avatars, and join banner
 - **`/events` & `/events/[slug]`** — All 12 real events with URL-synced category filter, live count, search, Grid/Timeline view with glowing markers, and Markdown detail pages
 - **`/resources` & `/resources/[slug]`** — 4 beginner tracks with `localStorage`-saved interactive checklists, reset button, completion confetti, and auto-injected code copy buttons
 - **`/team`** — All 18 organisers & volunteers with instant search, role filters, and role badges
