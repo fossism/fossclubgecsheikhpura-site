@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="FOSS Club GEC Sheikhpura Emblem">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" role="img" aria-label="FOSS Club GEC Sheikhpura Emblem">
   <!-- Top-left dark tile with joyful wide smile -->
-  <path d="M12 12H64V64H36C22.745 64 12 53.255 12 40V12Z" fill="#1E1E1E" />
-  <path d="M24 38C24 46.837 31.163 54 40 54C48.837 54 56 46.837 56 38H24Z" fill="#FFFFFF" />
-  <!-- Top-right green tile with happy closed eyes (optically centered) -->
-  <path d="M64 12H116V40C116 53.255 105.255 64 92 64H64V12Z" fill="#22B34F" />
-  <path d="M72 37C72 32.582 75.582 29 80 29C84.418 29 88 32.582 88 37" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" />
-  <path d="M92 37C92 32.582 95.582 29 100 29C104.418 29 108 32.582 108 37" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" />
-  <!-- Bottom-left green tile with curious eyes -->
-  <path d="M12 64H40C53.255 64 64 74.745 64 88V116H12V64Z" fill="#22B34F" />
-  <circle cx="29" cy="87" r="6" fill="#FFFFFF" />
-  <circle cx="47" cy="87" r="6" fill="#FFFFFF" />
-  <!-- Bottom-right dark tile with friendly line smile (optically centered) -->
-  <path d="M64 64H116V116H88C74.745 116 64 105.255 64 92V64Z" fill="#1E1E1E" />
-  <path d="M77 88C77 96.284 82.82 103 90 103C97.18 103 103 96.284 103 88" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" />
+  <path d="M0 0 H100 V100 H55 C24.624 100 0 75.376 0 45 V0 Z" fill="#1E1E1E" />
+  <path d="M23 50 H81 C81 67.5 68 78.5 52 78.5 C36 78.5 23 67.5 23 50 Z" fill="#FFFFFF" />
+  <!-- Top-right green tile with slim happy closed eyes -->
+  <path d="M100 0 H200 V45 C200 75.376 175.376 100 145 100 H100 V0 Z" fill="#22B34F" />
+  <path d="M123 38.5 A11 10.2 0 0 1 145 38.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M155 38.5 A11 10.2 0 0 1 177 38.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+  <!-- Bottom-left green tile with crisp curious eyes -->
+  <path d="M0 100 H45 C75.376 100 100 124.624 100 155 V200 H0 V100 Z" fill="#22B34F" />
+  <circle cx="32.5" cy="141" r="9.4" fill="#FFFFFF" />
+  <circle cx="67.5" cy="141" r="9.4" fill="#FFFFFF" />
+  <!-- Bottom-right dark tile with slim friendly smile -->
+  <path d="M100 100 H145 C175.376 100 200 124.624 200 155 V200 H100 V100 Z" fill="#1E1E1E" />
+  <path d="M123 151.5 A27 25.5 0 0 0 177 151.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
 </svg>

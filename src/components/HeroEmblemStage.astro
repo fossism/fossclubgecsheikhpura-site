@@ -1,20 +1,21 @@
 ---
 import { CLUB_META } from "../data/club";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <div
-  class="hero-emblem-stage relative mx-auto flex w-full max-w-[460px] flex-col items-center justify-center py-6 sm:py-8"
+  class="hero-emblem-stage relative mx-auto flex w-full max-w-[440px] flex-col items-center justify-center py-6 sm:py-8"
   data-hero-emblem-stage
 >
   <!-- Ambient energy halo behind the mark -->
-  <div class="he-halo pointer-events-none absolute inset-4 rounded-full opacity-90" aria-hidden="true"></div>
+  <div class="he-halo pointer-events-none absolute inset-6 rounded-full" aria-hidden="true"></div>
 
   <!-- Counter-rotating orbital precision rings -->
-  <div class="he-ring-outer pointer-events-none absolute h-[320px] w-[320px] rounded-full sm:h-[400px] sm:w-[400px]" aria-hidden="true">
+  <div class="he-ring-outer pointer-events-none absolute h-[310px] w-[310px] rounded-full sm:h-[388px] sm:w-[388px]" aria-hidden="true">
     <span class="he-orbit-dot he-orbit-dot-a"></span>
     <span class="he-orbit-dot he-orbit-dot-b"></span>
   </div>
-  <div class="he-ring-inner pointer-events-none absolute h-[262px] w-[262px] rounded-full sm:h-[330px] sm:w-[330px]" aria-hidden="true">
+  <div class="he-ring-inner pointer-events-none absolute h-[260px] w-[260px] rounded-full sm:h-[322px] sm:w-[322px]" aria-hidden="true">
     <span class="he-orbit-dot he-orbit-dot-c"></span>
   </div>
 
@@ -36,107 +37,69 @@ import { CLUB_META } from "../data/club";
     <span>Bihar</span>
   </div>
 
-  <!-- Main 3D perspective interactive high-res mark -->
+  <!-- Razor-sharp 1:1 square interactive vector emblem (NO SVG filter / NO 3D GPU bitmap blur!) -->
   <button
     type="button"
     id="hero-emblem-trigger"
-    data-mood="default"
-    aria-label="Interactive FOSS Club GEC Sheikhpura Emblem — click to animate and cycle mood"
-    class="he-3d-wrap group relative z-10 flex h-[252px] w-[252px] cursor-pointer items-center justify-center rounded-[2.6rem] border-0 bg-transparent p-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22b34f] sm:h-[324px] sm:w-[324px]"
+    aria-label="Interactive FOSS Club GEC Sheikhpura Emblem — move cursor or click to celebrate"
+    class="he-card group relative z-10 flex aspect-square h-[236px] w-[236px] shrink-0 cursor-pointer items-center justify-center rounded-[2.2rem] border-0 bg-transparent p-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22b34f] sm:h-[296px] sm:w-[296px] sm:p-5"
   >
-    <!-- Soft backdrop plate so the emblem pops cleanly on dark & light -->
-    <div class="he-plate pointer-events-none absolute inset-4 rounded-[2.4rem]" aria-hidden="true"></div>
+    <!-- Pure CSS elevation plate (crisp in both dark & light mode) -->
+    <div class="he-plate pointer-events-none absolute inset-0 rounded-[2.2rem]" aria-hidden="true"></div>
 
-    <!-- Crisp high-resolution infinite-scale SVG -->
+    <!-- Exact 1:1 mathematical vector twin of official 5556×5556 club-logo.png -->
     <svg
-      viewBox="0 0 128 128"
+      viewBox="0 0 200 200"
+      width="256"
+      height="256"
       fill="none"
       shape-rendering="geometricPrecision"
-      class="he-svg relative z-10 h-full w-full"
+      class="he-svg relative z-10 block aspect-square h-full w-full"
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient id="he-green-tl" x1="64" y1="12" x2="116" y2="64" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#34d062" />
-          <stop offset="55%" stop-color="#22b34f" />
-          <stop offset="100%" stop-color="#18913f" />
-        </linearGradient>
-        <linearGradient id="he-green-bl" x1="12" y1="64" x2="64" y2="116" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#34d062" />
-          <stop offset="55%" stop-color="#22b34f" />
-          <stop offset="100%" stop-color="#18913f" />
-        </linearGradient>
-        <linearGradient id="he-dark-tl" x1="12" y1="12" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#2a2d30" />
-          <stop offset="100%" stop-color="#181a1c" />
-        </linearGradient>
-        <linearGradient id="he-dark-br" x1="64" y1="64" x2="116" y2="116" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#2a2d30" />
-          <stop offset="100%" stop-color="#181a1c" />
-        </linearGradient>
-        <linearGradient id="he-sheen" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
-          <stop offset="46%" stop-color="#ffffff" stop-opacity="0" />
-          <stop offset="50%" stop-color="#ffffff" stop-opacity="0.28" />
-          <stop offset="54%" stop-color="#ffffff" stop-opacity="0" />
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-        </linearGradient>
-        <clipPath id="he-clip-all">
-          <path d="M12 12H64V64H36C22.745 64 12 53.255 12 40V12Z" />
-          <path d="M64 12H116V40C116 53.255 105.255 64 92 64H64V12Z" />
-          <path d="M12 64H40C53.255 64 64 74.745 64 88V116H12V64Z" />
-          <path d="M64 64H116V116H88C74.745 116 64 105.255 64 92V64Z" />
-        </clipPath>
-        <filter id="he-tile-shadow" x="-16%" y="-16%" width="132%" height="132%">
-          <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#041008" flood-opacity="0.22" />
-        </filter>
-      </defs>
+      <!-- Top-left dark tile with joyful wide smile -->
+      <g class="he-tile he-tile-tl">
+        <path d="M0 0 H100 V100 H55 C24.624 100 0 75.376 0 45 V0 Z" fill="#1E1E1E" />
+        <path d="M23 50 H81 C81 67.5 68 78.5 52 78.5 C36 78.5 23 67.5 23 50 Z" fill="#FFFFFF" class="he-smile-wide" />
+      </g>
 
-      <g filter="url(#he-tile-shadow)">
-        <!-- Top-left dark tile with joyful wide smile -->
-        <g class="he-tile he-tile-tl">
-          <path d="M12 12H64V64H36C22.745 64 12 53.255 12 40V12Z" fill="url(#he-dark-tl)" />
-          <path d="M23 36C23 45.389 30.163 53 39 53C47.837 53 55 45.389 55 36H23Z" fill="#FFFFFF" class="he-smile-wide" />
-        </g>
-
-        <!-- Top-right green tile with optically centered happy closed eyes -->
-        <g class="he-tile he-tile-tr">
-          <path d="M64 12H116V40C116 53.255 105.255 64 92 64H64V12Z" fill="url(#he-green-tl)" />
-          <g class="he-happy-eyes">
-            <path d="M72 37C72 32.582 75.582 29 80 29C84.418 29 88 32.582 88 37" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" />
-            <path d="M92 37C92 32.582 95.582 29 100 29C104.418 29 108 32.582 108 37" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" />
-          </g>
-        </g>
-
-        <!-- Bottom-left green tile with smooth cursor-tracking eyes -->
-        <g class="he-tile he-tile-bl">
-          <path d="M12 64H40C53.255 64 64 74.745 64 88V116H12V64Z" fill="url(#he-green-bl)" />
-          <g class="he-eyes-track">
-            <circle cx="29" cy="88" r="6.4" fill="#FFFFFF" class="he-eye-ball" />
-            <circle cx="47" cy="88" r="6.4" fill="#FFFFFF" class="he-eye-ball" />
-            <circle cx="29" cy="88" r="2.6" fill="#181A1C" class="he-pupil" />
-            <circle cx="47" cy="88" r="2.6" fill="#181A1C" class="he-pupil" />
-            <circle cx="29.9" cy="86.9" r="0.9" fill="#FFFFFF" class="he-pupil-glint" />
-            <circle cx="47.9" cy="86.9" r="0.9" fill="#FFFFFF" class="he-pupil-glint" />
-          </g>
-        </g>
-
-        <!-- Bottom-right dark tile with optically centered friendly line smile -->
-        <g class="he-tile he-tile-br">
-          <path d="M64 64H116V116H88C74.745 116 64 105.255 64 92V64Z" fill="url(#he-dark-br)" />
-          <path d="M77 88C77 96.284 82.82 103 90 103C97.18 103 103 96.284 103 88" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" class="he-smile-line" />
+      <!-- Top-right green tile with slim happy closed eyes -->
+      <g class="he-tile he-tile-tr">
+        <path d="M100 0 H200 V45 C200 75.376 175.376 100 145 100 H100 V0 Z" fill="#22B34F" />
+        <g class="he-happy-eyes">
+          <path d="M123 38.5 A11 10.2 0 0 1 145 38.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M155 38.5 A11 10.2 0 0 1 177 38.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
         </g>
       </g>
 
-      <!-- Subtle glass glint sweeping across tiles -->
-      <g clip-path="url(#he-clip-all)" class="pointer-events-none">
-        <rect x="-128" y="0" width="256" height="128" fill="url(#he-sheen)" class="he-sheen-bar" />
+      <!-- Bottom-left green tile with crisp cursor-tracking eyes -->
+      <g class="he-tile he-tile-bl">
+        <path d="M0 100 H45 C75.376 100 100 124.624 100 155 V200 H0 V100 Z" fill="#22B34F" />
+        <g class="he-eyes-track">
+          <circle cx="32.5" cy="141" r="9.4" fill="#FFFFFF" class="he-eye-ball" />
+          <circle cx="67.5" cy="141" r="9.4" fill="#FFFFFF" class="he-eye-ball" />
+          <circle cx="32.5" cy="141" r="3.6" fill="#1E1E1E" class="he-pupil" />
+          <circle cx="67.5" cy="141" r="3.6" fill="#1E1E1E" class="he-pupil" />
+          <circle cx="33.8" cy="139.5" r="1.25" fill="#FFFFFF" class="he-pupil-glint" />
+          <circle cx="68.8" cy="139.5" r="1.25" fill="#FFFFFF" class="he-pupil-glint" />
+        </g>
+      </g>
+
+      <!-- Bottom-right dark tile with slim friendly smile -->
+      <g class="he-tile he-tile-br">
+        <path d="M100 100 H145 C175.376 100 200 124.624 200 155 V200 H100 V100 Z" fill="#1E1E1E" />
+        <path d="M123 151.5 A27 25.5 0 0 0 177 151.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" class="he-smile-line" />
       </g>
     </svg>
+
+    <!-- Pure CSS crisp hover sheen overlay (keeps SVG 100% vector sharp) -->
+    <div class="he-sheen pointer-events-none absolute inset-0 overflow-hidden rounded-[2.2rem]" aria-hidden="true">
+      <div class="he-sheen-streak"></div>
+    </div>
   </button>
 
   <!-- Minimal interactive caption pill -->
-  <div class="relative z-10 mt-5 flex flex-wrap items-center justify-center gap-2">
+  <div class="relative z-10 mt-6 flex flex-wrap items-center justify-center gap-2">
     <button
       type="button"
       id="hero-emblem-pulse-btn"
@@ -146,7 +109,7 @@ import { CLUB_META } from "../data/club";
       <span id="hero-emblem-mood-label">Interactive Mark · Move &amp; Click</span>
     </button>
     <a
-      href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/branding`}
+      href={`${base}/branding`}
       class="he-caption-pill inline-flex items-center gap-1 rounded-full px-3 py-1.5 font-mono text-[0.72rem] font-medium transition"
       title={`Open ${CLUB_META.name} brand kit`}
     >
@@ -157,7 +120,7 @@ import { CLUB_META } from "../data/club";
 </div>
 
 <style>
-  /* Soft conic-gradient aura */
+  /* Ambient conic-gradient aura */
   .he-halo {
     background: conic-gradient(
       from 0deg,
@@ -167,13 +130,14 @@ import { CLUB_META } from "../data/club";
       rgba(184, 95, 77, 0.16),
       rgba(34, 179, 79, 0.34)
     );
-    filter: blur(52px);
-    animation: he-spin 18s linear infinite;
+    filter: blur(50px);
+    opacity: 0.85;
+    animation: he-spin 20s linear infinite;
   }
 
   :global([data-theme="light"]) .he-halo {
-    opacity: 0.42;
-    filter: blur(56px);
+    opacity: 0.32;
+    filter: blur(54px);
   }
 
   /* Precision orbital rings */
@@ -192,7 +156,7 @@ import { CLUB_META } from "../data/club";
   }
 
   :global([data-theme="light"]) .he-ring-inner {
-    border-color: rgba(3, 105, 161, 0.2);
+    border-color: rgba(3, 105, 161, 0.22);
   }
 
   .he-orbit-dot {
@@ -207,7 +171,7 @@ import { CLUB_META } from "../data/club";
     left: 50%;
     transform: translateX(-50%);
     background: #22b34f;
-    box-shadow: 0 0 14px rgba(34, 179, 79, 0.85);
+    box-shadow: 0 0 12px rgba(34, 179, 79, 0.8);
   }
 
   .he-orbit-dot-b {
@@ -215,7 +179,7 @@ import { CLUB_META } from "../data/club";
     left: 50%;
     transform: translateX(-50%);
     background: #e0b26d;
-    box-shadow: 0 0 14px rgba(224, 178, 109, 0.85);
+    box-shadow: 0 0 12px rgba(224, 178, 109, 0.8);
   }
 
   .he-orbit-dot-c {
@@ -223,7 +187,7 @@ import { CLUB_META } from "../data/club";
     right: -4px;
     transform: translateY(-50%);
     background: #0ea5e9;
-    box-shadow: 0 0 14px rgba(14, 165, 233, 0.85);
+    box-shadow: 0 0 12px rgba(14, 165, 233, 0.8);
   }
 
   /* Subtle floating topic pills */
@@ -232,7 +196,7 @@ import { CLUB_META } from "../data/club";
     z-index: 20;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.35rem 0.75rem;
+    padding: 0.35rem 0.78rem;
     border-radius: 999px;
     border: 1px solid var(--border-strong);
     background: var(--bg-glass);
@@ -242,65 +206,69 @@ import { CLUB_META } from "../data/club";
     font-size: 0.7rem;
     font-weight: 500;
     color: var(--text);
-    box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.35);
     animation: he-float 5.2s ease-in-out infinite;
   }
 
   .he-chip-tl { top: 8%; left: 2%; animation-delay: 0s; }
   .he-chip-tr { top: 14%; right: -2%; animation-delay: -1.4s; }
-  .he-chip-bl { bottom: 20%; left: 0%; animation-delay: -2.6s; }
-  .he-chip-br { bottom: 16%; right: 2%; animation-delay: -3.8s; }
+  .he-chip-bl { bottom: 22%; left: 0%; animation-delay: -2.6s; }
+  .he-chip-br { bottom: 18%; right: 2%; animation-delay: -3.8s; }
 
-  /* Subtle floating frosted glass backing plate */
+  /* Crisp floating backing plate (gives clean white framing on dark or soft elevation on light) */
   .he-plate {
-    background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.015));
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    transition: transform 0.35s ease, border-color 0.3s ease;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow:
+      0 30px 70px -24px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(34, 179, 79, 0.25);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
   }
 
   :global([data-theme="light"]) .he-plate {
-    background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.92), rgba(235, 245, 238, 0.65));
-    border: 1px solid rgba(23, 155, 66, 0.14);
-    box-shadow: 0 28px 64px -32px rgba(15, 35, 22, 0.24);
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 20, 0.08);
+    box-shadow:
+      0 26px 60px -26px rgba(15, 35, 22, 0.22),
+      0 0 0 1px rgba(23, 155, 66, 0.14);
   }
 
-  .he-3d-wrap:hover .he-plate {
-    border-color: rgba(34, 179, 79, 0.36);
-    transform: scale(1.03);
+  .he-card:hover .he-plate {
+    border-color: rgba(34, 179, 79, 0.55);
+    box-shadow:
+      0 36px 80px -24px rgba(34, 179, 79, 0.34),
+      0 0 0 1px rgba(34, 179, 79, 0.4);
   }
 
-  .he-3d-wrap {
-    transform-style: preserve-3d;
-    will-change: transform;
+  /* Pure 2D smooth glide (never stretches or blurs vector edges!) */
+  .he-card {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Tile origins + smooth motion */
   .he-tile {
     transform-box: fill-box;
     transform-origin: center;
-    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .he-tile-tl { animation: he-pop-tl 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .he-tile-tr { animation: he-pop-tr 0.8s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .he-tile-bl { animation: he-pop-bl 0.8s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .he-tile-br { animation: he-pop-br 0.8s 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .he-tile-tl { animation: he-pop-tl 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .he-tile-tr { animation: he-pop-tr 0.72s 0.07s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .he-tile-bl { animation: he-pop-bl 0.72s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .he-tile-br { animation: he-pop-br 0.72s 0.21s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-  .he-3d-wrap:hover .he-tile-tl { transform: translate(-2.6px, -2.6px) rotate(-1.6deg); }
-  .he-3d-wrap:hover .he-tile-tr { transform: translate(2.6px, -2.6px) rotate(1.6deg); }
-  .he-3d-wrap:hover .he-tile-bl { transform: translate(-2.6px, 2.6px) rotate(1.6deg); }
-  .he-3d-wrap:hover .he-tile-br { transform: translate(2.6px, 2.6px) rotate(-1.6deg); }
+  .he-card:hover .he-tile-tl { transform: translate(-2.8px, -2.8px); }
+  .he-card:hover .he-tile-tr { transform: translate(2.8px, -2.8px); }
+  .he-card:hover .he-tile-bl { transform: translate(-2.8px, 2.8px); }
+  .he-card:hover .he-tile-br { transform: translate(2.8px, 2.8px); }
 
-  /* Playful click bounce */
-  .he-3d-wrap.is-burst .he-svg {
-    animation: he-burst-spin 0.68s cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Playful click burst */
+  .he-card.is-burst {
+    animation: he-burst 0.62s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .he-3d-wrap.is-burst .he-tile-tl { transform: translate(-6px, -6px) rotate(-8deg); }
-  .he-3d-wrap.is-burst .he-tile-tr { transform: translate(6px, -6px) rotate(8deg); }
-  .he-3d-wrap.is-burst .he-tile-bl { transform: translate(-6px, 6px) rotate(8deg); }
-  .he-3d-wrap.is-burst .he-tile-br { transform: translate(6px, 6px) rotate(-8deg); }
+  .he-card.is-burst .he-tile-tl { transform: translate(-6px, -6px) rotate(-6deg); }
+  .he-card.is-burst .he-tile-tr { transform: translate(6px, -6px) rotate(6deg); }
+  .he-card.is-burst .he-tile-bl { transform: translate(-6px, 6px) rotate(6deg); }
+  .he-card.is-burst .he-tile-br { transform: translate(6px, 6px) rotate(-6deg); }
 
   /* Eyes blinking & expression details */
   .he-eye-ball {
@@ -310,7 +278,15 @@ import { CLUB_META } from "../data/club";
   }
 
   .he-pupil, .he-pupil-glint {
-    transition: transform 0.08s linear;
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.08s linear;
+  }
+
+  .he-card:hover .he-pupil,
+  .he-card:hover .he-pupil-glint,
+  .hero-emblem-stage.is-tracking .he-pupil,
+  .hero-emblem-stage.is-tracking .he-pupil-glint {
+    opacity: 1;
   }
 
   .he-smile-wide, .he-smile-line, .he-happy-eyes {
@@ -319,14 +295,22 @@ import { CLUB_META } from "../data/club";
     transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  .he-3d-wrap:hover .he-smile-wide { transform: scale(1.08); }
-  .he-3d-wrap:hover .he-happy-eyes { transform: translateY(-1px) scale(1.05); }
-  .he-3d-wrap:hover .he-smile-line { transform: scaleX(1.08) scaleY(1.06); }
+  .he-card:hover .he-smile-wide { transform: scale(1.06); }
+  .he-card:hover .he-happy-eyes { transform: translateY(-1.5px) scale(1.05); }
+  .he-card:hover .he-smile-line { transform: scaleX(1.06) scaleY(1.04); }
 
-  /* Subtle glossy sheen sweep */
-  .he-sheen-bar {
-    transform: translateX(-140px);
-    animation: he-sheen-glide 6.5s ease-in-out infinite;
+  /* Pure CSS subtle diagonal gloss sweep */
+  .he-sheen-streak {
+    position: absolute;
+    inset: -30%;
+    background: linear-gradient(
+      115deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.36) 50%,
+      transparent 60%
+    );
+    transform: translateX(-110%);
+    animation: he-sheen-sweep 7s ease-in-out infinite;
   }
 
   /* Mood pill styling */
@@ -355,7 +339,7 @@ import { CLUB_META } from "../data/club";
 
   @keyframes he-float {
     0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-9px); }
+    50% { transform: translateY(-8px); }
   }
 
   @keyframes he-blink {
@@ -363,43 +347,41 @@ import { CLUB_META } from "../data/club";
     94% { transform: scaleY(0.1); }
   }
 
-  @keyframes he-sheen-glide {
-    0%, 58% { transform: translateX(-180px); opacity: 0; }
-    64% { opacity: 1; }
-    86% { transform: translateX(220px); opacity: 1; }
-    92%, 100% { transform: translateX(220px); opacity: 0; }
+  @keyframes he-sheen-sweep {
+    0%, 66% { transform: translateX(-110%); }
+    86%, 100% { transform: translateX(110%); }
   }
 
-  @keyframes he-burst-spin {
+  @keyframes he-burst {
     0% { transform: scale(1) rotate(0deg); }
-    28% { transform: scale(1.08) rotate(-8deg); }
-    62% { transform: scale(0.97) rotate(6deg); }
+    30% { transform: scale(1.06) rotate(-4deg); }
+    65% { transform: scale(0.98) rotate(3deg); }
     100% { transform: scale(1) rotate(0deg); }
   }
 
   @keyframes he-pop-tl {
-    from { opacity: 0; transform: translate(-18px, -18px) scale(0.75); }
+    from { opacity: 0; transform: translate(-12px, -12px) scale(0.84); }
     to { opacity: 1; transform: translate(0, 0) scale(1); }
   }
   @keyframes he-pop-tr {
-    from { opacity: 0; transform: translate(18px, -18px) scale(0.75); }
+    from { opacity: 0; transform: translate(12px, -12px) scale(0.84); }
     to { opacity: 1; transform: translate(0, 0) scale(1); }
   }
   @keyframes he-pop-bl {
-    from { opacity: 0; transform: translate(-18px, 18px) scale(0.75); }
+    from { opacity: 0; transform: translate(-12px, 12px) scale(0.84); }
     to { opacity: 1; transform: translate(0, 0) scale(1); }
   }
   @keyframes he-pop-br {
-    from { opacity: 0; transform: translate(18px, 18px) scale(0.75); }
+    from { opacity: 0; transform: translate(12px, 12px) scale(0.84); }
     to { opacity: 1; transform: translate(0, 0) scale(1); }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .he-halo, .he-ring-outer, .he-ring-inner, .he-chip, .he-eye-ball, .he-sheen-bar,
+    .he-halo, .he-ring-outer, .he-ring-inner, .he-chip, .he-eye-ball, .he-sheen-streak,
     .he-tile-tl, .he-tile-tr, .he-tile-bl, .he-tile-br {
       animation: none !important;
     }
-    .he-sheen-bar { opacity: 0; }
+    .he-sheen-streak { display: none; }
   }
 </style>
 
@@ -427,28 +409,29 @@ import { CLUB_META } from "../data/club";
       if (!stage || !trigger) return;
 
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const target = { rx: 0, ry: 0, ex: 0, ey: 0, px: 0, py: 0 };
-      const curr = { rx: 0, ry: 0, ex: 0, ey: 0, px: 0, py: 0 };
+      const target = { tx: 0, ty: 0, ex: 0, ey: 0, px: 0, py: 0 };
+      const curr = { tx: 0, ty: 0, ex: 0, ey: 0, px: 0, py: 0 };
 
       const eyesTrack = trigger.querySelector(".he-eyes-track");
       const pupils = trigger.querySelectorAll(".he-pupil, .he-pupil-glint");
 
       window.__fossHeroEmblemMove = (e) => {
         if (reduce) return;
+        stage.classList.add("is-tracking");
         const rect = trigger.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
         const dx = e.clientX - cx;
         const dy = e.clientY - cy;
 
-        // Smooth 3D tilt clamped gracefully
-        target.ry = Math.max(-14, Math.min(14, (dx / window.innerWidth) * 28));
-        target.rx = Math.max(-12, Math.min(12, -(dy / window.innerHeight) * 24));
+        // Pure crisp 2D micro-parallax (keeps SVG paths razor sharp at 4K!)
+        target.tx = Math.max(-7, Math.min(7, (dx / window.innerWidth) * 18));
+        target.ty = Math.max(-7, Math.min(7, (dy / window.innerHeight) * 18));
 
-        // Eye & pupil tracking inside the bottom-left green tile
+        // Smooth eye & pupil tracking inside the bottom-left green tile
         const dist = Math.hypot(dx, dy) || 1;
-        const eyeAmt = Math.min(2.6, dist / 95);
-        const pupilAmt = Math.min(2.5, dist / 80);
+        const eyeAmt = Math.min(3.4, dist / 85);
+        const pupilAmt = Math.min(3.8, dist / 72);
         target.ex = (dx / dist) * eyeAmt;
         target.ey = (dy / dist) * eyeAmt;
         target.px = (dx / dist) * pupilAmt;
@@ -458,16 +441,16 @@ import { CLUB_META } from "../data/club";
       window.addEventListener("pointermove", window.__fossHeroEmblemMove, { passive: true });
 
       function tick() {
-        const k = 0.11;
-        curr.rx += (target.rx - curr.rx) * k;
-        curr.ry += (target.ry - curr.ry) * k;
+        const k = 0.12;
+        curr.tx += (target.tx - curr.tx) * k;
+        curr.ty += (target.ty - curr.ty) * k;
         curr.ex += (target.ex - curr.ex) * 0.16;
         curr.ey += (target.ey - curr.ey) * 0.16;
         curr.px += (target.px - curr.px) * 0.2;
         curr.py += (target.py - curr.py) * 0.2;
 
         if (!reduce) {
-          trigger.style.transform = `perspective(1000px) rotateX(${curr.rx.toFixed(2)}deg) rotateY(${curr.ry.toFixed(2)}deg)`;
+          trigger.style.transform = `translate3d(${curr.tx.toFixed(1)}px, ${curr.ty.toFixed(1)}px, 0)`;
           if (eyesTrack) {
             eyesTrack.style.transform = `translate(${curr.ex.toFixed(2)}px, ${curr.ey.toFixed(2)}px)`;
           }
@@ -494,7 +477,7 @@ import { CLUB_META } from "../data/club";
         trigger.classList.remove("is-burst");
         void trigger.offsetWidth;
         trigger.classList.add("is-burst");
-        setTimeout(() => trigger.classList.remove("is-burst"), 720);
+        setTimeout(() => trigger.classList.remove("is-burst"), 660);
 
         const rect = trigger.getBoundingClientRect();
         window.fossConfetti?.(rect.left + rect.width / 2, rect.top + rect.height / 2);

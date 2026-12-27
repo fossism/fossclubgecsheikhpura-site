@@ -16,7 +16,7 @@ const {
 
 <div
   class:list={[
-    "living-emblem-wrap relative inline-flex select-none items-center justify-center",
+    "living-emblem-wrap relative inline-flex aspect-square shrink-0 select-none items-center justify-center",
     interactive && "cursor-pointer",
     className,
   ]}
@@ -26,66 +26,61 @@ const {
   aria-label={label}
 >
   <svg
-    viewBox="0 0 128 128"
+    viewBox="0 0 200 200"
+    width={size}
+    height={size}
     fill="none"
-    class="living-emblem-svg h-full w-full drop-shadow-[0_14px_30px_rgba(34,179,79,0.28)] transition-transform duration-300 ease-out"
+    shape-rendering="geometricPrecision"
+    class="living-emblem-svg block h-full w-full transition-transform duration-300 ease-out"
     aria-hidden="true"
   >
     <!-- Top-left dark tile with joyful wide smile -->
-    <g class="le-tile le-tl" style="transform-origin: 38px 38px;">
-      <path d="M12 12H64V64H36C22.745 64 12 53.255 12 40V12Z" fill="#1E1E1E" />
-      <path d="M24 38C24 46.837 31.163 54 40 54C48.837 54 56 46.837 56 38H24Z" fill="#FFFFFF" class="le-mouth" />
+    <g class="le-tile le-tl" style="transform-origin: 50px 50px;">
+      <path d="M0 0 H100 V100 H55 C24.624 100 0 75.376 0 45 V0 Z" fill="#1E1E1E" />
+      <path d="M23 50 H81 C81 67.5 68 78.5 52 78.5 C36 78.5 23 67.5 23 50 Z" fill="#FFFFFF" class="le-mouth" />
     </g>
 
-    <!-- Top-right green tile with happy closed eyes (optically centered) -->
-    <g class="le-tile le-tr" style="transform-origin: 90px 38px;">
-      <path d="M64 12H116V40C116 53.255 105.255 64 92 64H64V12Z" fill="#22B34F" />
-      <path d="M72 37C72 32.582 75.582 29 80 29C84.418 29 88 32.582 88 37" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" class="le-happy-eye" />
-      <path d="M92 37C92 32.582 95.582 29 100 29C104.418 29 108 32.582 108 37" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" class="le-happy-eye" />
+    <!-- Top-right green tile with slim happy closed eyes -->
+    <g class="le-tile le-tr" style="transform-origin: 150px 50px;">
+      <path d="M100 0 H200 V45 C200 75.376 175.376 100 145 100 H100 V0 Z" fill="#22B34F" />
+      <path d="M123 38.5 A11 10.2 0 0 1 145 38.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" class="le-happy-eye" />
+      <path d="M155 38.5 A11 10.2 0 0 1 177 38.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" class="le-happy-eye" />
     </g>
 
     <!-- Bottom-left green tile with cursor-tracking curious eyes -->
-    <g class="le-tile le-bl" style="transform-origin: 38px 90px;">
-      <path d="M12 64H40C53.255 64 64 74.745 64 88V116H12V64Z" fill="#22B34F" />
+    <g class="le-tile le-bl" style="transform-origin: 50px 150px;">
+      <path d="M0 100 H45 C75.376 100 100 124.624 100 155 V200 H0 V100 Z" fill="#22B34F" />
       <g class="le-eyes-track">
-        <circle cx="29" cy="87" r="6" fill="#FFFFFF" class="le-eye" />
-        <circle cx="47" cy="87" r="6" fill="#FFFFFF" class="le-eye" />
-        <circle cx="29" cy="87" r="2.2" fill="#1E1E1E" class="le-pupil" opacity="0" />
-        <circle cx="47" cy="87" r="2.2" fill="#1E1E1E" class="le-pupil" opacity="0" />
+        <circle cx="32.5" cy="141" r="9.4" fill="#FFFFFF" class="le-eye" />
+        <circle cx="67.5" cy="141" r="9.4" fill="#FFFFFF" class="le-eye" />
+        <circle cx="32.5" cy="141" r="3.4" fill="#1E1E1E" class="le-pupil" opacity="0" />
+        <circle cx="67.5" cy="141" r="3.4" fill="#1E1E1E" class="le-pupil" opacity="0" />
       </g>
     </g>
 
-    <!-- Bottom-right dark tile with friendly line smile (optically centered) -->
-    <g class="le-tile le-br" style="transform-origin: 90px 90px;">
-      <path d="M64 64H116V116H88C74.745 116 64 105.255 64 92V64Z" fill="#1E1E1E" />
-      <path d="M77 88C77 96.284 82.82 103 90 103C97.18 103 103 96.284 103 88" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" />
+    <!-- Bottom-right dark tile with slim friendly smile -->
+    <g class="le-tile le-br" style="transform-origin: 150px 150px;">
+      <path d="M100 100 H145 C175.376 100 200 124.624 200 155 V200 H100 V100 Z" fill="#1E1E1E" />
+      <path d="M123 151.5 A27 25.5 0 0 0 177 151.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
     </g>
   </svg>
 </div>
 
 <style>
   .living-emblem-wrap:hover .living-emblem-svg {
-    transform: scale(1.06);
+    transform: scale(1.04);
   }
   .living-emblem-wrap:hover .le-pupil {
-    opacity: 0.9;
+    opacity: 0.92;
     transition: opacity 0.2s ease;
   }
   .living-emblem-wrap.is-boop .living-emblem-svg {
     animation: emblem-boop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .living-emblem-wrap:hover .le-tl {
-    transform: translate(-1.5px, -1.5px);
-  }
-  .living-emblem-wrap:hover .le-tr {
-    transform: translate(1.5px, -1.5px);
-  }
-  .living-emblem-wrap:hover .le-bl {
-    transform: translate(-1.5px, 1.5px);
-  }
-  .living-emblem-wrap:hover .le-br {
-    transform: translate(1.5px, 1.5px);
-  }
+  .living-emblem-wrap:hover .le-tl { transform: translate(-2px, -2px); }
+  .living-emblem-wrap:hover .le-tr { transform: translate(2px, -2px); }
+  .living-emblem-wrap:hover .le-bl { transform: translate(-2px, 2px); }
+  .living-emblem-wrap:hover .le-br { transform: translate(2px, 2px); }
   .le-tile {
     transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -96,12 +91,12 @@ const {
   }
   @keyframes emblem-blink {
     0%, 92%, 100% { transform: scaleY(1); }
-    95% { transform: scaleY(0.12); }
+    95% { transform: scaleY(0.1); }
   }
   @keyframes emblem-boop {
     0% { transform: scale(1) rotate(0deg); }
-    35% { transform: scale(1.16) rotate(-6deg); }
-    70% { transform: scale(0.95) rotate(4deg); }
+    35% { transform: scale(1.12) rotate(-5deg); }
+    70% { transform: scale(0.96) rotate(4deg); }
     100% { transform: scale(1) rotate(0deg); }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -134,8 +129,8 @@ const {
           const dx = e.clientX - cx;
           const dy = e.clientY - cy;
           const dist = Math.hypot(dx, dy) || 1;
-          const maxShift = 4.2;
-          const eyeShift = Math.min(maxShift, dist / 55);
+          const maxShift = 5.2;
+          const eyeShift = Math.min(maxShift, dist / 52);
           const ox = (dx / dist) * eyeShift;
           const oy = (dy / dist) * eyeShift;
 
@@ -143,8 +138,7 @@ const {
           if (eyes) {
             eyes.style.transform = `translate(${ox.toFixed(2)}px, ${oy.toFixed(2)}px)`;
           }
-          const pupils = wrap.querySelectorAll(".le-pupil");
-          pupils.forEach((p) => {
+          wrap.querySelectorAll(".le-pupil").forEach((p) => {
             p.style.transform = `translate(${(ox * 0.45).toFixed(2)}px, ${(oy * 0.45).toFixed(2)}px)`;
           });
         });
