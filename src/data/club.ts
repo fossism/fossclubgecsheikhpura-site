@@ -4,6 +4,7 @@ export interface TeamMember {
   group: "core" | "design" | "volunteer";
   handle: string;
   profileUrl: string;
+  avatarUrl: string;
 }
 
 export interface SocialLink {
@@ -38,24 +39,24 @@ export const CLUB_META = {
 };
 
 export const TEAM_MEMBERS: TeamMember[] = [
-  { name: "Rohit Kumar", role: "Core Team Member", group: "core", handle: "fossrohit", profileUrl: "https://fossunited.org/u/fossrohit" },
-  { name: "Prit Kumar", role: "Core Team Member", group: "core", handle: "pritkr", profileUrl: "https://fossunited.org/u/pritkr" },
-  { name: "Kshitij Kumar", role: "Core Team Member", group: "core", handle: "kshitij_kumar", profileUrl: "https://fossunited.org/u/kshitij_kumar" },
-  { name: "Shiivam", role: "Core Team Member", group: "core", handle: "heyshiivam", profileUrl: "https://fossunited.org/u/heyshiivam" },
-  { name: "Abhijeet Bharti", role: "Core Team Member", group: "core", handle: "abhijeetb0", profileUrl: "https://fossunited.org/u/abhijeetb0" },
-  { name: "Deepak Mishra", role: "Core Team Member", group: "core", handle: "deepak_mishra19", profileUrl: "https://fossunited.org/u/deepak_mishra19" },
-  { name: "Sudhanshu Kumar", role: "Graphic Designer", group: "design", handle: "sudhanshu", profileUrl: "https://fossunited.org/u/sudhanshu" },
-  { name: "Gungun Kumari", role: "Volunteer", group: "volunteer", handle: "gungun_kumari", profileUrl: "https://fossunited.org/u/gungun_kumari" },
-  { name: "Dipak Kumar", role: "Volunteer", group: "volunteer", handle: "dipak_kumar", profileUrl: "https://fossunited.org/u/dipak_kumar" },
-  { name: "Mausam Kumar", role: "Volunteer", group: "volunteer", handle: "mausam_kumar", profileUrl: "https://fossunited.org/u/mausam_kumar" },
-  { name: "Khushi Kumari", role: "Volunteer", group: "volunteer", handle: "khushi_kumari", profileUrl: "https://fossunited.org/u/khushi_kumari" },
-  { name: "Jyoti Kumari", role: "Volunteer", group: "volunteer", handle: "jyoti_kumari", profileUrl: "https://fossunited.org/u/jyoti_kumari" },
-  { name: "Prince Kumar", role: "Volunteer", group: "volunteer", handle: "prince_kumar123", profileUrl: "https://fossunited.org/u/prince_kumar123" },
-  { name: "Pratyaksh Kumar", role: "Volunteer", group: "volunteer", handle: "pratyaksh_kumar", profileUrl: "https://fossunited.org/u/pratyaksh_kumar" },
-  { name: "Jeba Araji", role: "Volunteer", group: "volunteer", handle: "jeba_araji", profileUrl: "https://fossunited.org/u/jeba_araji" },
-  { name: "MD Arif", role: "Volunteer", group: "volunteer", handle: "md_arif", profileUrl: "https://fossunited.org/u/md_arif" },
-  { name: "Aniket Maurya", role: "Volunteer", group: "volunteer", handle: "aniket_maurya", profileUrl: "https://fossunited.org/u/aniket_maurya" },
-  { name: "Mithi Kumari", role: "Volunteer", group: "volunteer", handle: "mithi_kumari", profileUrl: "https://fossunited.org/u/mithi_kumari" },
+  { name: "Rohit Kumar", role: "Core Team Member", group: "core", handle: "fossrohit", profileUrl: "https://fossunited.org/u/fossrohit", avatarUrl: "https://fossunited.org/files/profile_acp01ko7987ec2367ec236.webp" },
+  { name: "Prit Kumar", role: "Core Team Member", group: "core", handle: "pritkr", profileUrl: "https://fossunited.org/u/pritkr", avatarUrl: "https://fossunited.org/files/profile_7alrd5i3p9f3bdb9.webp" },
+  { name: "Kshitij Kumar", role: "Core Team Member", group: "core", handle: "kshitij_kumar", profileUrl: "https://fossunited.org/u/kshitij_kumar", avatarUrl: "https://fossunited.org/files/profile_89qg3hh0ure10ba1e10ba1.webp" },
+  { name: "Shiivam", role: "Core Team Member", group: "core", handle: "heyshiivam", profileUrl: "https://fossunited.org/u/heyshiivam", avatarUrl: "https://fossunited.org/files/profile_96ion9q6fl7107e87107e8.webp" },
+  { name: "Abhijeet Bharti", role: "Core Team Member", group: "core", handle: "abhijeetb0", profileUrl: "https://fossunited.org/u/abhijeetb0", avatarUrl: "https://fossunited.org/files/profile_b6o23t4t8ud97fedd97fed.webp" },
+  { name: "Deepak Mishra", role: "Core Team Member", group: "core", handle: "deepak_mishra19", profileUrl: "https://fossunited.org/u/deepak_mishra19", avatarUrl: "https://fossunited.org/files/profile_f6s7naa106ec6920ec6920.webp" },
+  { name: "Sudhanshu Kumar", role: "Graphic Designer", group: "design", handle: "sudhanshu", profileUrl: "https://fossunited.org/u/sudhanshu", avatarUrl: "https://fossunited.org/files/profile_25rs85jeleef0373.webp" },
+  { name: "Gungun Kumari", role: "Volunteer", group: "volunteer", handle: "gungun_kumari", profileUrl: "https://fossunited.org/u/gungun_kumari", avatarUrl: "https://fossunited.org/files/profile_7rrvaqi7ub9288f1.webp" },
+  { name: "Dipak Kumar", role: "Volunteer", group: "volunteer", handle: "dipak_kumar", profileUrl: "https://fossunited.org/u/dipak_kumar", avatarUrl: "https://fossunited.org/files/profile_cpms66snrub6231d.webp" },
+  { name: "Mausam Kumar", role: "Volunteer", group: "volunteer", handle: "mausam_kumar", profileUrl: "https://fossunited.org/u/mausam_kumar", avatarUrl: "https://fossunited.org/files/profile_6rldq6lpobc0446b.webp" },
+  { name: "Khushi Kumari", role: "Volunteer", group: "volunteer", handle: "khushi_kumari", profileUrl: "https://fossunited.org/u/khushi_kumari", avatarUrl: "https://fossunited.org/files/profile_4jn5qjqsea4e69244e6924.webp" },
+  { name: "Jyoti Kumari", role: "Volunteer", group: "volunteer", handle: "jyoti_kumari", profileUrl: "https://fossunited.org/u/jyoti_kumari", avatarUrl: "https://lh3.googleusercontent.com/a/ACg8ocI2JexDTOt-za8A7AmcJ8kNnBrIgJiyFDQCdWaTNvlRp3Gho7OI=s96-c" },
+  { name: "Prince Kumar", role: "Volunteer", group: "volunteer", handle: "prince_kumar123", profileUrl: "https://fossunited.org/u/prince_kumar123", avatarUrl: "https://avatars.githubusercontent.com/u/311738980?v=4" },
+  { name: "Pratyaksh Kumar", role: "Volunteer", group: "volunteer", handle: "pratyaksh_kumar", profileUrl: "https://fossunited.org/u/pratyaksh_kumar", avatarUrl: "https://fossunited.org/files/profile_dlulgaht0v141de8.webp" },
+  { name: "Jeba Araji", role: "Volunteer", group: "volunteer", handle: "jeba_araji", profileUrl: "https://fossunited.org/u/jeba_araji", avatarUrl: "https://lh3.googleusercontent.com/a/ACg8ocKF-K2vwzCqEP2AdMLvdc6oXw4Gj8Jjluu9T4NO1sVc9JJSBMI=s96-c" },
+  { name: "MD Arif", role: "Volunteer", group: "volunteer", handle: "md_arif", profileUrl: "https://fossunited.org/u/md_arif", avatarUrl: "https://fossunited.org/files/profile_8bu4ihpiio35d27935d279.webp" },
+  { name: "Aniket Maurya", role: "Volunteer", group: "volunteer", handle: "aniket_maurya", profileUrl: "https://fossunited.org/u/aniket_maurya", avatarUrl: "https://fossunited.org/files/profile_9q198m2m2t89209f89209f.webp" },
+  { name: "Mithi Kumari", role: "Volunteer", group: "volunteer", handle: "mithi_kumari", profileUrl: "https://fossunited.org/u/mithi_kumari", avatarUrl: "https://fossunited.org/files/profile_2egi17407eefa7feefa7fe.webp" },
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [

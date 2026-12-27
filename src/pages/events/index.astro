@@ -97,10 +97,10 @@ function accentHex(cat: string) {
               class:list={[
                 "rounded-full border px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold",
                 ev.data.category === "ai"
-                  ? "border-[#e0b26d]/35 bg-[#b85f4d]/18 text-[#f0c987]"
+                  ? "badge-ai"
                   : ev.data.category === "linux"
-                    ? "border-[#38bdf8]/35 bg-[#0ea5e9]/15 text-[#38bdf8]"
-                    : "border-[#22b34f]/30 bg-[#22b34f]/14 text-[var(--brand-bright)]",
+                    ? "badge-linux"
+                    : "badge-foss",
               ]}
             >
               {ev.data.categoryLabel}

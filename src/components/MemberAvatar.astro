@@ -1,0 +1,45 @@
+---
+import { memberInitials, type TeamMember } from "../data/club";
+
+interface Props {
+  member: TeamMember;
+  size?: "sm" | "md";
+}
+
+const { member, size = "md" } = Astro.props;
+const dims = size === "sm" ? "h-11 w-11 rounded-xl" : "h-12 w-12 rounded-2xl";
+const ring =
+  member.group === "design"
+    ? "avatar-ring-design"
+    : member.group === "volunteer"
+      ? "avatar-ring-volunteer"
+      : "avatar-ring-core";
+const grad =
+  member.group === "design"
+    ? "bg-gradient-to-br from-[#f0c987] to-[#b85f4d]"
+    : member.group === "volunteer"
+      ? "bg-gradient-to-br from-[#7dd3fc] to-[#0ea5e9]"
+      : "bg-gradient-to-br from-[#4ade80] to-[#22b34f]";
+---
+
+<span
+  class:list={[
+    "relative flex shrink-0 items-center justify-center overflow-hidden font-[var(--font-display)] text-sm font-extrabold text-[#041108] transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3",
+    dims,
+    ring,
+    grad,
+  ]}
+>
+  <span class="select-none">{memberInitials(member.name)}</span>
+  {member.avatarUrl && (
+    <img
+      src={member.avatarUrl}
+      alt={member.name}
+      loading="lazy"
+      decoding="async"
+      referrerpolicy="no-referrer"
+      class="absolute inset-0 h-full w-full object-cover"
+      onerror="this.remove()"
+    />
+  )}
+</span>

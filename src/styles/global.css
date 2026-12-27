@@ -571,6 +571,112 @@
   transform: translateX(-50%) translateY(0);
 }
 
+/* Theme-aware flagship Digital Commons spotlight card */
+.spotlight-feature {
+  border: 1px solid rgba(224, 178, 109, 0.35);
+  background: linear-gradient(135deg, rgba(184, 95, 77, 0.24) 0%, var(--bg-card-solid) 48%, var(--bg-card-solid) 100%);
+  box-shadow: 0 28px 72px -28px rgba(0, 0, 0, 0.9);
+}
+
+[data-theme="light"] .spotlight-feature {
+  border: 1px solid rgba(184, 95, 77, 0.28);
+  background: linear-gradient(135deg, #fbf0e8 0%, #fffaf6 52%, #ffffff 100%);
+  box-shadow: 0 26px 60px -32px rgba(138, 66, 48, 0.26);
+}
+
+.spotlight-feature-poster {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.85);
+}
+
+[data-theme="light"] .spotlight-feature-poster {
+  border: 1px solid rgba(138, 66, 48, 0.2);
+  box-shadow: 0 22px 48px -20px rgba(120, 56, 38, 0.32);
+}
+
+.spotlight-feature-badge {
+  border: 1px solid rgba(224, 178, 109, 0.38);
+  background: rgba(184, 95, 77, 0.22);
+  color: #f0c987;
+}
+
+[data-theme="light"] .spotlight-feature-badge {
+  border: 1px solid rgba(154, 73, 54, 0.32);
+  background: rgba(184, 95, 77, 0.12);
+  color: #8f3d2b;
+}
+
+/* Theme-aware category & role badges (crisp contrast in dark & light) */
+.badge-ai {
+  border-color: rgba(224, 178, 109, 0.36);
+  background: rgba(184, 95, 77, 0.18);
+  color: #f0c987;
+}
+
+[data-theme="light"] .badge-ai {
+  border-color: rgba(154, 73, 54, 0.3);
+  background: rgba(184, 95, 77, 0.11);
+  color: #8f3d2b;
+}
+
+.badge-linux {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(14, 165, 233, 0.15);
+  color: #38bdf8;
+}
+
+[data-theme="light"] .badge-linux {
+  border-color: rgba(3, 105, 161, 0.28);
+  background: rgba(14, 165, 233, 0.11);
+  color: #0369a1;
+}
+
+.badge-foss {
+  border-color: rgba(34, 179, 79, 0.32);
+  background: rgba(34, 179, 79, 0.14);
+  color: var(--brand-bright);
+}
+
+[data-theme="light"] .badge-foss {
+  border-color: rgba(21, 128, 61, 0.28);
+  background: rgba(23, 155, 66, 0.1);
+  color: #166534;
+}
+
+/* Member avatar ring by role */
+.avatar-ring-core {
+  box-shadow: 0 0 0 2px rgba(34, 179, 79, 0.45);
+}
+
+.avatar-ring-design {
+  box-shadow: 0 0 0 2px rgba(224, 178, 109, 0.55);
+}
+
+[data-theme="light"] .avatar-ring-design {
+  box-shadow: 0 0 0 2px rgba(184, 95, 77, 0.45);
+}
+
+.avatar-ring-volunteer {
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45);
+}
+
+[data-theme="light"] .avatar-ring-volunteer {
+  box-shadow: 0 0 0 2px rgba(3, 105, 161, 0.35);
+}
+
+/* Meta pills inside spotlight card */
+.spotlight-meta-chip {
+  border: 1px solid var(--border);
+  background: rgba(10, 15, 20, 0.72);
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .spotlight-meta-chip {
+  border: 1px solid rgba(154, 73, 54, 0.18);
+  background: rgba(255, 255, 255, 0.85);
+  color: #5b433b;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee-track, .status-dot, .ambient-orb { animation: none; }

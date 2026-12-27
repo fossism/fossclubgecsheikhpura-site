@@ -31,10 +31,10 @@ const suggestions = related.length ? related : allEvents.slice(0, 2);
         class:list={[
           "inline-flex rounded-full border px-3 py-1 font-mono text-xs font-semibold",
           event.data.category === "ai"
-            ? "border-[#e0b26d]/35 bg-[#b85f4d]/18 text-[#f0c987]"
+            ? "badge-ai"
             : event.data.category === "linux"
-              ? "border-[#38bdf8]/35 bg-[#0ea5e9]/15 text-[#38bdf8]"
-              : "border-[#22b34f]/30 bg-[#22b34f]/14 text-[var(--brand-bright)]",
+              ? "badge-linux"
+              : "badge-foss",
         ]}
       >
         {event.data.categoryLabel}
