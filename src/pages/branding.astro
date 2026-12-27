@@ -12,7 +12,7 @@ const cssTokens = `:root {\n${BRAND_SWATCHES.map((s) => `  ${s.token}: ${s.hex};
     <div class="grid items-center gap-8 lg:grid-cols-12">
       <div class="lg:col-span-8">
         <div class="font-mono text-xs tracking-widest text-[var(--brand-bright)] uppercase">// Open Design System</div>
-        <h1 class="mt-2 text-4xl font-extrabold text-[var(--text)] sm:text-6xl">
+        <h1 class="mt-2 font-display text-4xl font-bold leading-[1.08] text-[var(--text)] sm:text-6xl">
           Branding &amp; <span class="text-gradient">Assets.</span>
         </h1>
         <p class="mt-4 max-w-2xl text-base text-[var(--text-muted)]">
@@ -108,12 +108,12 @@ const cssTokens = `:root {\n${BRAND_SWATCHES.map((s) => `  ${s.token}: ${s.hex};
     <div class="glass-card mt-16 grid gap-8 rounded-3xl p-8 md:grid-cols-3">
       <div>
         <span class="font-mono text-[0.7rem] tracking-widest text-[var(--brand-bright)] uppercase">Display</span>
-        <div class="mt-2 font-[var(--font-display)] text-4xl font-extrabold text-[var(--text)]">Space Grotesk</div>
+        <div class="mt-2 font-display text-4xl font-bold text-[var(--text)]">Space Grotesk</div>
         <p class="mt-2 text-xs text-[var(--text-muted)]">Used for hero headlines, section titles, and impact counters.</p>
       </div>
       <div>
         <span class="font-mono text-[0.7rem] tracking-widest text-[var(--brand-bright)] uppercase">Body</span>
-        <div class="mt-2 font-[var(--font-sans)] text-4xl font-bold text-[var(--text)]">Inter UI</div>
+        <div class="mt-2 font-sans text-4xl font-bold text-[var(--text)]">Inter UI</div>
         <p class="mt-2 text-xs text-[var(--text-muted)]">Crisp legibility across event summaries, navigation, and long-form guides.</p>
       </div>
       <div>
