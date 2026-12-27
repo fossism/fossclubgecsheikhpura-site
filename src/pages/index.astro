@@ -96,6 +96,67 @@ function resolvePoster(poster?: string) {
   </section>
 
   <!-- =========================================================
+       LATEST EVENTS (Directly below Hero, centered like thefossclub.org)
+  ========================================================== -->
+  <section id="events" class="mx-auto max-w-5xl px-5 py-14 sm:px-6 sm:py-16">
+    <div class="reveal mb-10 text-center">
+      <h2 class="font-display text-3xl font-bold text-[var(--text)] sm:text-4xl">Latest Events</h2>
+    </div>
+
+    <div class="reveal mx-auto grid max-w-4xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {latestEvents.map((ev) => (
+        <a
+          href={`${base}/events/${ev.id}`}
+          class="glass-card spotlight-card card-accent-line group flex flex-col overflow-hidden rounded-2xl hover:-translate-y-1"
+          style={`--accent-line: ${accentHex(ev.data.category)};`}
+        >
+          <div class="relative aspect-square w-full overflow-hidden border-b border-[var(--border)] bg-[var(--bg-elev)]">
+            <img
+              src={resolvePoster(ev.data.poster)}
+              alt={ev.data.title}
+              loading="lazy"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              class:list={[
+                "h-full w-full object-cover transition-transform duration-500 group-hover:scale-105",
+                ev.data.poster === "/assets/event-digital-commons.png" && "object-top",
+              ]}
+            />
+          </div>
+          <div class="flex flex-1 flex-col p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class:list={[
+                  "rounded-full border px-2 py-0.5 font-mono text-[0.62rem] font-semibold",
+                  ev.data.category === "ai"
+                    ? "badge-ai"
+                    : ev.data.category === "linux"
+                      ? "badge-linux"
+                      : "badge-foss",
+                ]}
+              >
+                {ev.data.categoryLabel}
+              </span>
+              <span class="font-mono text-[0.66rem] text-[var(--text-dim)]">{ev.data.displayDate}</span>
+            </div>
+            <h3 class="mt-2.5 flex-1 text-[0.98rem] font-bold leading-snug text-[var(--text)] transition-colors group-hover:text-[var(--brand-bright)]">
+              {ev.data.title}
+            </h3>
+            <div class="mt-3 flex items-center justify-between border-t border-[var(--border)] pt-2.5 text-[0.72rem] text-[var(--text-dim)]">
+              <span class="truncate pr-2">{ev.data.venue}</span>
+              <span class="shrink-0 font-semibold text-[var(--brand-bright)] transition-transform group-hover:translate-x-0.5">View →</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-9 text-center">
+      <a href={`${base}/events`} class="btn-secondary px-5 py-2.5 text-sm">View all {allEvents.length} events →</a>
+    </div>
+  </section>
+
+  <!-- =========================================================
        BENTO IMPACT GRID
   ========================================================== -->
   <section class="mx-auto max-w-6xl px-5 py-20 sm:px-6">
@@ -316,71 +377,6 @@ function resolvePoster(poster?: string) {
             ))}
           </div>
         </article>
-      ))}
-    </div>
-  </section>
-
-  <!-- =========================================================
-       LATEST EVENTS GRID
-  ========================================================== -->
-  <section class="mx-auto max-w-6xl px-5 py-8 sm:px-6">
-    <div class="reveal mb-10 flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <div class="font-mono text-xs tracking-widest text-[var(--brand-bright)] uppercase">// Recent activity</div>
-        <h2 class="mt-2 text-3xl font-bold text-[var(--text)] sm:text-4xl">Latest workshops &amp; talks</h2>
-      </div>
-      <a href={`${base}/events`} class="btn-secondary px-5 py-2.5 text-sm">View all {allEvents.length} events →</a>
-    </div>
-
-    <div class="reveal grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {latestEvents.map((ev) => (
-        <a
-          href={`${base}/events/${ev.id}`}
-          class="glass-card spotlight-card card-accent-line group flex flex-col rounded-2xl overflow-hidden hover:-translate-y-1.5"
-          style={`--accent-line: ${accentHex(ev.data.category)};`}
-        >
-          <div class="relative aspect-square w-full overflow-hidden border-b border-[var(--border)] bg-[var(--bg-elev)]">
-            <img
-              src={resolvePoster(ev.data.poster)}
-              alt={ev.data.title}
-              loading="lazy"
-              decoding="async"
-              referrerpolicy="no-referrer"
-              class:list={[
-                "h-full w-full transition-transform duration-500 group-hover:scale-105",
-                ev.data.poster === "/assets/event-digital-commons.png"
-                  ? "object-cover object-top"
-                  : ev.data.poster?.startsWith("http")
-                    ? "object-contain bg-[#1f1f1f]"
-                    : "object-cover",
-              ]}
-            />
-          </div>
-          <div class="flex flex-1 flex-col p-5">
-            <div class="flex items-center justify-between gap-2">
-              <span
-                class:list={[
-                  "rounded-full border px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold",
-                  ev.data.category === "ai"
-                    ? "badge-ai"
-                    : ev.data.category === "linux"
-                      ? "badge-linux"
-                      : "badge-foss",
-                ]}
-              >
-                {ev.data.categoryLabel}
-              </span>
-              <span class="font-mono text-[0.72rem] text-[var(--text-dim)]">{ev.data.displayDate}</span>
-            </div>
-            <h3 class="mt-3 flex-1 text-lg font-bold leading-snug text-[var(--text)] transition-colors group-hover:text-[var(--brand-bright)]">
-              {ev.data.title}
-            </h3>
-            <div class="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs text-[var(--text-dim)]">
-              <span class="truncate pr-2">{ev.data.venue}</span>
-              <span class="shrink-0 font-semibold text-[var(--brand-bright)] transition-transform group-hover:translate-x-0.5">View →</span>
-            </div>
-          </div>
-        </a>
       ))}
     </div>
   </section>

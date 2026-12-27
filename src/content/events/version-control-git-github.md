@@ -8,7 +8,7 @@ category: "git"
 categoryLabel: "Git & Tools"
 summary: "Practical hands-on workshop teaching commits, branching, pull requests, resolving merge conflicts, and collaborating on live open-source repositories."
 fossUnitedUrl: "https://fossunited.org/c/gec-sheikhpura/git-and-github"
-poster: "https://fossunited.org/files/11111111111111.png"
+poster: "/assets/banners/git-and-github.png"
 featured: false
 highlights:
   - "Core Git commands: init, status, add, commit, branch, merge"

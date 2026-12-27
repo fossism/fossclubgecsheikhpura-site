@@ -83,56 +83,53 @@ function resolvePoster(poster?: string) {
     </div>
 
     <!-- Events container -->
-    <div id="ev-grid-container" class="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <div id="ev-grid-container" class="mx-auto mt-4 grid max-w-6xl gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
       {events.map((ev) => (
         <a
           href={`${base}/events/${ev.id}`}
           data-event-item
           data-cat={ev.data.category}
           data-search={`${ev.data.title} ${ev.data.venue} ${ev.data.summary} ${ev.data.displayDate}`.toLowerCase()}
-          class="glass-card spotlight-card card-accent-line group flex flex-col rounded-2xl p-6 hover:-translate-y-1"
+          class="glass-card spotlight-card card-accent-line group flex flex-col overflow-hidden rounded-2xl hover:-translate-y-1"
           style={`--accent-line: ${accentHex(ev.data.category)};`}
         >
           {ev.data.poster && (
-            <div class="mb-4 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-elev)]">
+            <div class="overflow-hidden border-b border-[var(--border)] bg-[var(--bg-elev)]">
               <img
                 src={resolvePoster(ev.data.poster)}
                 alt={ev.data.title}
                 referrerpolicy="no-referrer"
                 class:list={[
-                  "aspect-square w-full transition duration-500 group-hover:scale-105",
-                  ev.data.poster === "/assets/event-digital-commons.png"
-                    ? "object-cover object-top"
-                    : ev.data.poster.startsWith("http")
-                      ? "object-contain bg-[#1f1f1f]"
-                      : "object-cover",
+                  "aspect-square w-full object-cover transition duration-500 group-hover:scale-105",
+                  ev.data.poster === "/assets/event-digital-commons.png" && "object-top",
                 ]}
                 loading="lazy"
               />
             </div>
           )}
-          <div class="flex items-center justify-between gap-2">
-            <span
-              class:list={[
-                "rounded-full border px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold",
-                ev.data.category === "ai"
-                  ? "badge-ai"
-                  : ev.data.category === "linux"
-                    ? "badge-linux"
-                    : "badge-foss",
-              ]}
-            >
-              {ev.data.categoryLabel}
-            </span>
-            <span class="font-mono text-[0.72rem] text-[var(--text-dim)]">{ev.data.displayDate}</span>
-          </div>
-          <h2 class="mt-3.5 text-xl font-bold text-[var(--text)] transition-colors group-hover:text-[var(--brand-bright)]">
-            {ev.data.title}
-          </h2>
-          <p class="mt-2 flex-1 text-sm text-[var(--text-muted)]">{ev.data.summary}</p>
-          <div class="mt-5 flex items-center justify-between border-t border-[var(--border)] pt-3.5 text-xs text-[var(--text-dim)]">
-            <span class="truncate pr-2">{ev.data.venue} · {ev.data.time}</span>
-            <span class="shrink-0 font-semibold text-[var(--brand-bright)] transition-transform group-hover:translate-x-0.5">Details →</span>
+          <div class="flex flex-1 flex-col p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class:list={[
+                  "rounded-full border px-2 py-0.5 font-mono text-[0.62rem] font-semibold",
+                  ev.data.category === "ai"
+                    ? "badge-ai"
+                    : ev.data.category === "linux"
+                      ? "badge-linux"
+                      : "badge-foss",
+                ]}
+              >
+                {ev.data.categoryLabel}
+              </span>
+              <span class="font-mono text-[0.66rem] text-[var(--text-dim)]">{ev.data.displayDate}</span>
+            </div>
+            <h2 class="mt-2.5 flex-1 text-[0.98rem] font-bold leading-snug text-[var(--text)] transition-colors group-hover:text-[var(--brand-bright)]">
+              {ev.data.title}
+            </h2>
+            <div class="mt-3 flex items-center justify-between border-t border-[var(--border)] pt-2.5 text-[0.72rem] text-[var(--text-dim)]">
+              <span class="truncate pr-2">{ev.data.venue}</span>
+              <span class="shrink-0 font-semibold text-[var(--brand-bright)] transition-transform group-hover:translate-x-0.5">View →</span>
+            </div>
           </div>
         </a>
       ))}
@@ -226,7 +223,7 @@ function resolvePoster(poster?: string) {
         if (mode === "timeline") {
           container.className = "ev-timeline-mode mt-4 ml-2 flex flex-col gap-5 border-l-2 border-[var(--brand)]/40 pl-7";
         } else {
-          container.className = "mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3";
+          container.className = "mx-auto mt-4 grid max-w-6xl gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4";
         }
       };
     });
