@@ -94,14 +94,18 @@ function resolvePoster(poster?: string) {
           style={`--accent-line: ${accentHex(ev.data.category)};`}
         >
           {ev.data.poster && (
-            <div class="mb-4 overflow-hidden rounded-xl border border-[var(--border)] bg-[#060f0b]">
+            <div class="mb-4 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-elev)]">
               <img
                 src={resolvePoster(ev.data.poster)}
                 alt={ev.data.title}
                 referrerpolicy="no-referrer"
                 class:list={[
-                  "aspect-[16/9] w-full transition duration-500 group-hover:scale-105",
-                  ev.data.poster === "/assets/event-digital-commons.png" ? "object-cover object-top" : "object-cover",
+                  "aspect-square w-full transition duration-500 group-hover:scale-105",
+                  ev.data.poster === "/assets/event-digital-commons.png"
+                    ? "object-cover object-top"
+                    : ev.data.poster.startsWith("http")
+                      ? "object-contain bg-[#1f1f1f]"
+                      : "object-cover",
                 ]}
                 loading="lazy"
               />
