@@ -24,12 +24,8 @@ const teamCount = TEAM_MEMBERS.length;
           </div>
         </a>
         <p class="mt-4 max-w-sm text-sm leading-relaxed text-[var(--text-muted)]">
-          Student-led Free and Open Source Software community empowering builders in Bihar through Linux, Git, GSoC mentorship, and Digital Commons.
+          Official campus chapter of FOSS United (fossunited.org).
         </p>
-        <div class="mt-4 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-card)] px-3 py-1 font-mono text-[0.72rem] text-[var(--text-muted)]">
-          <span class="status-dot"></span>
-          <span>{CLUB_META.coordinates}</span>
-        </div>
       </div>
 
       <div class="lg:col-span-2">
@@ -101,22 +97,24 @@ const teamCount = TEAM_MEMBERS.length;
             </a>
           ))}
         </div>
-        <button
-          type="button"
-          onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-          class="mt-6 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-card)] px-3.5 py-1.5 font-mono text-[0.72rem] text-[var(--text-muted)] transition hover:border-[var(--brand)]/50 hover:text-[var(--brand-bright)]"
-        >
-          <span>Back to top</span>
-          <span>↑</span>
-        </button>
       </div>
     </div>
 
-    <div class="flex flex-col items-start justify-between gap-3 pt-7 text-xs text-[var(--text-dim)] sm:flex-row sm:items-center">
+    <div class="flex flex-col items-start justify-between gap-4 pt-7 text-xs text-[var(--text-dim)] sm:flex-row sm:items-center">
       <span>© 2026 FOSS Club, GEC Sheikhpura · Content licensed under {CLUB_META.license}</span>
-      <span class="font-mono">
-        Built with <span class="text-[var(--brand-bright)]">Astro</span> + Tailwind CSS · Press <kbd class="rounded border border-[var(--border-strong)] px-1.5 py-0.5 text-[0.68rem]">⌘K</kbd> · Try <span class="text-[var(--brand-bright)]">↑↑↓↓←→←→BA</span>
-      </span>
+      <button
+        type="button"
+        id="open-cmdk"
+        class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-card)] px-3 py-1.5 font-mono text-[0.74rem] text-[var(--text-muted)] transition hover:border-[var(--brand)]/50 hover:text-[var(--text)]"
+        aria-label="Open command palette"
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <span>Search</span>
+        <kbd class="rounded border border-[var(--border-strong)] px-1.5 py-0.5 text-[0.65rem] text-[var(--text-dim)]">⌘K</kbd>
+      </button>
     </div>
   </div>
 
@@ -128,3 +126,12 @@ const teamCount = TEAM_MEMBERS.length;
     FOSS CLUB
   </div>
 </footer>
+
+<script is:inline>
+  document.addEventListener("astro:page-load", () => {
+    const cmdBtn = document.getElementById("open-cmdk");
+    if (cmdBtn) {
+      cmdBtn.onclick = () => window.fossOpenCmdK?.();
+    }
+  });
+</script>

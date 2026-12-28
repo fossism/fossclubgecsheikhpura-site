@@ -124,17 +124,13 @@
   z-index: -3;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 58% 45% at 14% 6%, rgba(34, 179, 79, 0.2), transparent 64%),
-    radial-gradient(ellipse 46% 38% at 88% 12%, rgba(14, 165, 233, 0.13), transparent 64%),
-    radial-gradient(ellipse 52% 44% at 52% 94%, rgba(184, 95, 77, 0.13), transparent 70%),
+    radial-gradient(ellipse 62% 48% at 18% 8%, rgba(34, 179, 79, 0.16), transparent 65%),
     var(--bg);
 }
 
 [data-theme="light"] .site-aurora {
   background:
-    radial-gradient(ellipse 58% 45% at 14% 6%, rgba(23, 155, 66, 0.13), transparent 64%),
-    radial-gradient(ellipse 46% 38% at 88% 12%, rgba(14, 165, 233, 0.09), transparent 64%),
-    radial-gradient(ellipse 52% 44% at 52% 94%, rgba(184, 95, 77, 0.08), transparent 70%),
+    radial-gradient(ellipse 62% 48% at 18% 8%, rgba(23, 155, 66, 0.11), transparent 65%),
     var(--bg);
 }
 
@@ -189,27 +185,21 @@
   height: 2.5px;
   width: 0%;
   z-index: 200;
-  background: linear-gradient(90deg, var(--brand), var(--brand-bright), var(--accent-cyan), var(--accent-ochre));
-  box-shadow: 0 0 14px rgba(74, 222, 128, 0.8);
+  background: var(--brand);
+  box-shadow: 0 0 12px rgba(34, 179, 79, 0.65);
   transition: width 0.05s linear;
 }
 
-/* Gradient headline text */
+/* Single-color FOSS United terminal green headline text */
 .text-gradient {
-  background: linear-gradient(118deg, #86efac 0%, #22b34f 44%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background: none;
+  color: var(--brand);
   padding-bottom: 0.06em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 
 [data-theme="light"] .text-gradient {
-  background: linear-gradient(118deg, #15803d 0%, #179b42 46%, #0284c7 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background: none;
+  color: var(--brand);
 }
 
 .text-terracotta {
@@ -391,14 +381,10 @@
   box-shadow: 0 0 0 3px rgba(34, 179, 79, 0.28);
 }
 
-.ev-timeline-mode [data-event-item][data-cat="ai"]::before {
-  background: #e0b26d;
-  box-shadow: 0 0 0 3px rgba(224, 178, 109, 0.28);
-}
-
+.ev-timeline-mode [data-event-item][data-cat="ai"]::before,
 .ev-timeline-mode [data-event-item][data-cat="linux"]::before {
-  background: #38bdf8;
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
+  background: var(--brand);
+  box-shadow: 0 0 0 3px rgba(34, 179, 79, 0.28);
 }
 
 /* Prose styling for Markdown event & resource pages */
@@ -601,62 +587,34 @@
   color: #8f3d2b;
 }
 
-/* Theme-aware category & role badges (crisp contrast in dark & light) */
-.badge-ai {
-  border-color: rgba(224, 178, 109, 0.36);
-  background: rgba(184, 95, 77, 0.18);
-  color: #f0c987;
-}
-
-[data-theme="light"] .badge-ai {
-  border-color: rgba(154, 73, 54, 0.3);
-  background: rgba(184, 95, 77, 0.11);
-  color: #8f3d2b;
-}
-
-.badge-linux {
-  border-color: rgba(56, 189, 248, 0.35);
-  background: rgba(14, 165, 233, 0.15);
-  color: #38bdf8;
-}
-
-[data-theme="light"] .badge-linux {
-  border-color: rgba(3, 105, 161, 0.28);
-  background: rgba(14, 165, 233, 0.11);
-  color: #0369a1;
-}
-
+/* Theme-aware category & role badges (unified FOSS United green) */
+.badge-ai,
+.badge-linux,
 .badge-foss {
   border-color: rgba(34, 179, 79, 0.32);
   background: rgba(34, 179, 79, 0.14);
   color: var(--brand-bright);
 }
 
+[data-theme="light"] .badge-ai,
+[data-theme="light"] .badge-linux,
 [data-theme="light"] .badge-foss {
   border-color: rgba(21, 128, 61, 0.28);
   background: rgba(23, 155, 66, 0.1);
   color: #166534;
 }
 
-/* Member avatar ring by role */
-.avatar-ring-core {
+/* Member avatar ring (unified FOSS United green) */
+.avatar-ring-core,
+.avatar-ring-design,
+.avatar-ring-volunteer {
   box-shadow: 0 0 0 2px rgba(34, 179, 79, 0.45);
 }
 
-.avatar-ring-design {
-  box-shadow: 0 0 0 2px rgba(224, 178, 109, 0.55);
-}
-
-[data-theme="light"] .avatar-ring-design {
-  box-shadow: 0 0 0 2px rgba(184, 95, 77, 0.45);
-}
-
-.avatar-ring-volunteer {
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45);
-}
-
+[data-theme="light"] .avatar-ring-core,
+[data-theme="light"] .avatar-ring-design,
 [data-theme="light"] .avatar-ring-volunteer {
-  box-shadow: 0 0 0 2px rgba(3, 105, 161, 0.35);
+  box-shadow: 0 0 0 2px rgba(23, 155, 66, 0.38);
 }
 
 /* Meta pills inside spotlight card */

@@ -14,10 +14,8 @@ const categories = [
   { key: "foss", label: "FOSS Basics" },
 ];
 
-function accentHex(cat: string) {
-  if (cat === "ai") return "#e0b26d";
-  if (cat === "linux") return "#38bdf8";
-  return "#4ade80";
+function accentHex(_cat: string) {
+  return "var(--brand)";
 }
 
 function resolvePoster(poster?: string) {
@@ -31,13 +29,10 @@ function resolvePoster(poster?: string) {
   <section class="mx-auto max-w-6xl px-5 pt-32 pb-12 sm:px-6 sm:pt-36">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div>
-        <div class="font-mono text-xs tracking-widest text-[var(--brand-bright)] uppercase">// Event Archive</div>
+        <div class="font-mono text-xs tracking-widest text-[var(--brand-bright)] uppercase">Event Archive</div>
         <h1 class="mt-2 font-display text-4xl font-bold leading-[1.08] text-[var(--text)] sm:text-6xl">
           Workshops, talks &amp; <span class="text-gradient">installfests.</span>
         </h1>
-        <p class="mt-4 max-w-2xl text-base text-[var(--text-muted)]">
-          Every event is stored as a clean Markdown file in <code class="rounded bg-[#22b34f]/10 px-1.5 py-0.5 font-mono text-xs text-[var(--brand-bright)]">src/content/events/</code> — making it effortless for students to add new sessions via PR.
-        </p>
       </div>
       <a href={CLUB_META.rssUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary px-4 py-2.5 font-mono text-xs">
         Subscribe RSS ↗
@@ -79,7 +74,6 @@ function resolvePoster(poster?: string) {
 
     <div class="mt-4 flex items-center justify-between px-1 font-mono text-xs text-[var(--text-dim)]">
       <span id="ev-count-label">Showing {events.length} of {events.length} events</span>
-      <span class="hidden sm:inline">Tip: switch to Timeline for chronological view</span>
     </div>
 
     <!-- Events container -->
