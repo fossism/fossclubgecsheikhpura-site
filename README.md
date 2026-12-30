@@ -1,48 +1,30 @@
-# FOSS Club — GEC Sheikhpura (Astro 7 + Tailwind CSS v4)
+# FOSS Club GEC Sheikhpura
 
-Official website for **FOSS Club, Government Engineering College, Sheikhpura** — built with **Astro 7**, **Tailwind CSS v4**, **Astro Content Collections**, and **View Transitions**.
+We’re a student-run free and open source software club at Government Engineering College, Sheikhpura, Bihar. We use this site to share workshop notes, showcase student projects and help new members get started.
 
-## Quick Start
+**[Visit the website](https://fossclubgecsheikhpura.pages.dev)** · [Events](https://fossclubgecsheikhpura.pages.dev/events/) · [Learning resources](https://fossclubgecsheikhpura.pages.dev/resources/) · [Join the club](https://fossclubgecsheikhpura.pages.dev/join/)
 
-```bash
-npm install
-npm run dev      # local dev server at http://localhost:4321
-npm run build    # static production build into ./dist
-npm run preview  # preview production build locally
+## Run locally
+
+The site uses Astro and Tailwind CSS. With Node.js 24 and npm installed, run:
+
+```sh
+git clone https://github.com/fossism/fossclubgecsheikhpura-site.git
+cd fossclubgecsheikhpura-site
+npm ci
+npm run dev
 ```
 
-## Contributing a New Event (Beginner Friendly!)
+Open [localhost:4321](http://localhost:4321) to see your changes.
 
-1. Create a Markdown file inside `src/content/events/my-event.md`:
-   ```markdown
-   ---
-   title: "My Workshop"
-   date: "2027-01-20"
-   displayDate: "20 Jan 2027"
-   time: "02:00 PM"
-   venue: "CSE-107, Admin Block"
-   category: "git" # gsoc | foss | git | ai | linux
-   categoryLabel: "Git & Tools"
-   summary: "Short one-line description for the card."
-   fossUnitedUrl: "https://fossunited.org/c/gec-sheikhpura/..."
-   featured: false
-   highlights:
-     - "Key takeaway 1"
-   ---
+## Contribute
 
-   ## Overview
+Corrections, new resources and workshop recaps are welcome. Here’s where to start:
 
-   Write your recap or agenda here in Markdown!
-   ```
-2. Run `npm run build` to verify and open a Pull Request.
+- **Events:** Copy a similar Markdown file in [`src/content/events`](src/content/events). Give it a new filename, update the event details at the top and write your recap below.
+- **Learning resources:** Add or edit a guide in [`src/content/resources`](src/content/resources).
+- **Team and homepage projects:** Update `TEAM_MEMBERS` or `PROJECTS` in [`src/data/club.ts`](src/data/club.ts).
 
-## What's Inside
+Run `npm run build` before opening a pull request. To check the production build locally, run `npm run preview`. For visual changes, include a screenshot in your pull request.
 
-- **`/`** — Interactive constellation canvas hero with ambient orbs, **high-resolution animated FOSS Club emblem** (cursor-tracking eyes, hover tile split, sheen sweep & confetti bursts), bento impact grid with a **real 16-month Event Pulse heatmap**, 3D-tilt *Digital Commons & Agentic AI* spotlight, pillars, latest events with FOSS United banners, resources, team preview with real avatars, and join banner
-- **`/events` & `/events/[slug]`** — All 12 real events with URL-synced category filter, live count, search, Grid/Timeline view with glowing markers, and Markdown detail pages
-- **`/resources` & `/resources/[slug]`** — 4 beginner tracks with `localStorage`-saved interactive checklists, reset button, completion confetti, and auto-injected code copy buttons
-- **`/team`** — All 18 organisers & volunteers with instant search, role filters, and role badges
-- **`/branding`** — Open brand manual with interactive cursor-tracking emblem, 4-surface previews, downloads, copyable CSS tokens & color swatches, typography & usage rules
-- **`/join`** — Onboarding steps, 6 social channels with one-click handle copy, and interactive FAQ
-- **Global `⌘K` / `Ctrl+K` Command Palette + Konami Code (`↑↑↓↓←→←→BA`)** — Instant fuzzy navigation with keyboard scroll tracking and brand confetti easter eggs
-- **GitHub Pages Ready** — Includes `.github/workflows/deploy.yml`
+Cloudflare Pages creates a preview for each pull request and publishes the site when changes land on `main`.
