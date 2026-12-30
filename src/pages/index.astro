@@ -7,13 +7,13 @@ import MemberAvatar from "../components/MemberAvatar.astro";
 import {
   CLUB_META,
   PILLARS,
+  PROJECTS,
   TEAM_MEMBERS,
 } from "../data/club";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const allEvents = (await getCollection("events")).sort((a, b) => b.data.date.localeCompare(a.data.date));
 const latestEvents = allEvents.slice(0, 6);
-const corePreview = TEAM_MEMBERS.filter((m) => m.group === "core" || m.group === "design");
 
 // Real 16-month Campus Pulse computed directly from src/content/events (Sep 2025 → Dec 2026)
 const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -64,7 +64,7 @@ function resolvePoster(poster?: string) {
 
     <div class="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:gap-12">
       <div class="lg:col-span-7">
-        <h1 class="font-display text-[clamp(2.8rem,6vw,4.9rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[var(--text)]">
+        <h1 class="font-[Inter,sans-serif] text-[clamp(2.8rem,6.5vw,5.25rem)] font-extrabold leading-[1.06] tracking-[-0.045em] text-[var(--text)]">
           Build openly.<br />
           <span class="text-[var(--brand)]">Ship in public.</span>
         </h1>
@@ -284,31 +284,51 @@ function resolvePoster(poster?: string) {
     </div>
   </section>
 
-  <!-- =========================================================
-       CORE TEAM PREVIEW
-  ========================================================== -->
-  <section class="mx-auto max-w-6xl px-5 py-8 sm:px-6">
-    <div class="reveal mb-10 flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <div class="font-mono text-xs tracking-widest text-[var(--brand-bright)] uppercase">People behind the club</div>
-        <h2 class="mt-2 text-3xl font-bold text-[var(--text)] sm:text-4xl">Core team &amp; design</h2>
-      </div>
-      <a href={`${base}/team`} class="btn-secondary px-5 py-2.5 text-sm">Meet all {TEAM_MEMBERS.length} organisers →</a>
-    </div>
+  <section id="projects" class="mx-auto max-w-6xl scroll-mt-24 px-5 pb-16 sm:px-6">
+    <h2 class="reveal mb-5 text-2xl font-bold text-[var(--text)]">
+      Club projects <sup class="font-mono text-xs text-[var(--brand-bright)]">{PROJECTS.length}</sup>
+    </h2>
+    <ul class="reveal divide-y divide-[var(--border)] border-y border-[var(--border)]">
+      {PROJECTS.map(({ title, author, repo, summary }) => (
+        <li>
+          <a
+            href={`https://github.com/${repo}`}
+            class="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-4 transition-colors hover:bg-[var(--brand)]/5 md:grid-cols-[14rem_1fr_8rem_auto]"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="font-semibold text-[var(--text)] group-hover:text-[var(--brand-bright)]">{title}</span>
+            <span class="col-span-2 text-sm text-[var(--text-muted)] md:col-auto">{summary}</span>
+            <span class="font-mono text-xs text-[var(--text-muted)]">{author}</span>
+            <span class="col-start-2 row-start-1 text-xs font-semibold text-[var(--brand-bright)] md:col-auto md:row-auto">
+              GitHub <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
 
-    <div class="reveal grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      {corePreview.map((m) => (
+  <!-- =========================================================
+       CLUB MEMBERS
+  ========================================================== -->
+  <section id="team" class="mx-auto max-w-6xl scroll-mt-24 px-5 py-8 sm:px-6">
+    <h2 class="reveal mb-6 text-2xl font-bold text-[var(--text)]">Meet the team</h2>
+
+    <div class="reveal grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      {TEAM_MEMBERS.map((m) => (
         <a
           href={m.profileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="glass-card spotlight-card group flex items-center gap-3.5 rounded-2xl p-4 hover:-translate-y-1"
+          class="glass-card spotlight-card group flex flex-col rounded-2xl p-3 hover:-translate-y-1"
         >
-          <MemberAvatar member={m} size="sm" />
-          <div class="min-w-0">
-            <div class="truncate text-sm font-bold text-[var(--text)]">{m.name}</div>
-            <div class="truncate text-xs text-[var(--text-muted)]">{m.role}</div>
-            <div class="truncate font-mono text-[0.68rem] text-[var(--text-dim)]">@{m.handle}</div>
+          <MemberAvatar member={m} size="card" />
+          <div class="mt-3 min-w-0 px-0.5">
+            <div class="text-[0.95rem] font-bold leading-snug text-[var(--text)] transition-colors group-hover:text-[var(--brand-bright)]">
+              {m.name}
+            </div>
+            <div class="mt-0.5 text-xs text-[var(--text-muted)]">{m.role}</div>
           </div>
         </a>
       ))}

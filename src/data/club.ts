@@ -168,3 +168,35 @@ export function memberInitials(name: string): string {
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
+export const PROJECTS = [
+  {
+    title: "Listbrew",
+    author: "Prit Kumar",
+    repo: "pritkr/listbrew",
+    summary: "Real-time sync from Frappe to listmonk",
+  },
+  {
+    title: "BEUConnect",
+    author: "Prit Kumar",
+    repo: "pritkr/beuConnect",
+    summary: "BEU syllabi, past papers and results",
+  },
+  {
+    title: "GEC Sheikhpura Archive",
+    author: "Kshitij",
+    repo: "kshitij-workshop/gec-sheikhpura-archive",
+    summary: "A community photo archive of campus life",
+  },
+  {
+    title: "Laptop Finder",
+    author: "@fossism",
+    repo: "fossism/laptop-finder",
+    summary: "Laptop picks by budget and use case",
+  },
+  {
+    title: "OpenQR Generator",
+    author: "@fossism",
+    repo: "fossism/openqr",
+    summary: "Private QR codes generated in your browser",
+  },
+];

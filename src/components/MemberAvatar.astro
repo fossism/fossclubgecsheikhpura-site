@@ -3,13 +3,24 @@ import { memberInitials, type TeamMember } from "../data/club";
 
 interface Props {
   member: TeamMember;
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "card";
 }
 
 const { member, size = "md" } = Astro.props;
-const dims = size === "sm" ? "h-11 w-11 rounded-xl" : "h-12 w-12 rounded-2xl";
-const ring =
-  member.group === "design"
+const isCard = size === "card";
+const portraitPositions: Record<string, string> = {
+  kshitij_kumar: "50% 28%",
+  gungun_kumari: "50% 45%",
+  md_arif: "50% 48%",
+};
+const dims = isCard
+  ? "aspect-square w-full rounded-xl text-3xl"
+  : size === "sm"
+    ? "h-11 w-11 rounded-xl text-sm"
+    : "h-12 w-12 rounded-2xl text-sm";
+const ring = isCard
+  ? "border border-[var(--border)]"
+  : member.group === "design"
     ? "avatar-ring-design"
     : member.group === "volunteer"
       ? "avatar-ring-volunteer"
@@ -19,7 +30,8 @@ const grad = "bg-[var(--brand)]";
 
 <span
   class:list={[
-    "relative flex shrink-0 items-center justify-center overflow-hidden font-display text-sm font-bold text-[#041108] transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3",
+    "relative flex shrink-0 items-center justify-center overflow-hidden font-display font-bold text-[#041108]",
+    !isCard && "transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3",
     dims,
     ring,
     grad,
@@ -33,7 +45,14 @@ const grad = "bg-[var(--brand)]";
       loading="lazy"
       decoding="async"
       referrerpolicy="no-referrer"
-      class="absolute inset-0 h-full w-full object-cover"
+      style={{ objectPosition: portraitPositions[member.handle] }}
+      class:list={[
+        "absolute object-cover object-top",
+        member.handle === "mithi_kumari"
+          ? "top-0 -left-1/2 h-[200%] w-[200%] max-w-none origin-top"
+          : "inset-0 h-full w-full",
+        isCard && "transition-transform duration-300 group-hover:scale-105",
+      ]}
       onerror="this.remove()"
     />
   )}
