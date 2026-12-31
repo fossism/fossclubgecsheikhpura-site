@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import EventStatus from "../components/EventStatus.astro";
 import NetworkCanvas from "../components/NetworkCanvas.astro";
 import HeroEmblemStage from "../components/HeroEmblemStage.astro";
 import MemberAvatar from "../components/MemberAvatar.astro";
@@ -132,7 +133,7 @@ function resolvePoster(poster?: string) {
               >
                 {ev.data.categoryLabel}
               </span>
-              <span class="font-mono text-[0.66rem] text-[var(--text-dim)]">{ev.data.displayDate}</span>
+              <span class="flex flex-col items-end font-mono text-[0.66rem] text-[var(--text-dim)]"><EventStatus event={ev.data} />{ev.data.displayDate}</span>
             </div>
             <h3 class="mt-2.5 flex-1 text-[0.98rem] font-bold leading-snug text-[var(--text)] transition-colors group-hover:text-[var(--brand-bright)]">
               {ev.data.title}

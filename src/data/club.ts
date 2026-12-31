@@ -170,6 +170,13 @@ export function memberInitials(name: string): string {
 }
 export const PROJECTS = [
   {
+    title: "FOSS Club Website",
+    author: "Rohit Kumar",
+    repo: "fossism/fossclubgecsheikhpura-site",
+    summary: "Club events, projects and learning resources for GEC Sheikhpura",
+    stack: ["Astro", "Tailwind CSS", "TypeScript"],
+  },
+  {
     title: "Listbrew",
     author: "Prit Kumar",
     repo: "pritkr/listbrew",
@@ -189,14 +196,21 @@ export const PROJECTS = [
   },
   {
     title: "Laptop Finder",
-    author: "@fossism",
+    author: "Rohit Kumar",
     repo: "fossism/laptop-finder",
     summary: "Laptop picks by budget and use case",
   },
   {
     title: "OpenQR Generator",
-    author: "@fossism",
+    author: "Rohit Kumar",
     repo: "fossism/openqr",
     summary: "Private QR codes generated in your browser",
+  },
+  {
+    title: "Mess Management System",
+    author: "Shiivam",
+    repo: "heyshiivam556/mess-management-system",
+    summary: "A web app for managing daily mess operations",
+    stack: ["React", "Vite", "Firebase"],
   },
 ];

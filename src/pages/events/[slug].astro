@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import EventStatus from "../../components/EventStatus.astro";
+import { schedule, calendarUrl } from "../../lib/eventTime";
 
 export async function getStaticPaths() {
   const events = await getCollection("events");
@@ -25,13 +27,14 @@ const posterSrc = event.data.poster
   : "";
 ---
 
-<BaseLayout title={`${event.data.title} — FOSS Club GEC Sheikhpura`} description={event.data.summary}>
+<BaseLayout title={`${event.data.title} — FOSS Club GEC Sheikhpura`} description={event.data.summary} image={event.data.poster}>
   <article class="mx-auto max-w-4xl px-5 pt-32 pb-12 sm:px-6 sm:pt-36">
     <a href={`${base}/events`} class="inline-flex items-center gap-2 font-mono text-xs text-[var(--text-muted)] transition hover:text-[var(--brand-bright)]">
       ← Back to all events
     </a>
 
     <header class="mt-6">
+      <span class="mr-3"><EventStatus event={event.data} /></span>
       <span
         class:list={[
           "inline-flex rounded-full border px-3 py-1 font-mono text-xs font-semibold",
@@ -59,6 +62,11 @@ const posterSrc = event.data.poster
         <a href={event.data.fossUnitedUrl} target="_blank" rel="noopener noreferrer" class="btn-primary px-5 py-2.5 text-sm">
           Open on FOSS United ↗
         </a>
+        <span data-calendar-start={schedule(event.data).start} class:list={[{hidden: Date.now() >= schedule(event.data).start}]}>
+          <a href={calendarUrl(event.data, Astro.url.href)} target="_blank" rel="noopener noreferrer" class="btn-secondary px-5 py-2.5 text-sm">
+            Add to Google Calendar
+          </a>
+        </span>
         <button
           type="button"
           data-copy={Astro.url.href}

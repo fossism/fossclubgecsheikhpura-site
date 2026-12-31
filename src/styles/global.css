@@ -547,9 +547,25 @@
 }
 
 .pulse-cell:hover .pulse-tip,
-.pulse-cell:focus-visible .pulse-tip {
+.pulse-cell:focus-within .pulse-tip {
   opacity: 1;
-  transform: translateX(-50%) translateY(0);
+  translate: var(--tip-offset, -50%) 0;
+}
+
+/* Both the four- and eight-column grids have edges at these positions. */
+@media (width < 80rem) {
+  .pulse-cell:nth-child(4n+1) .pulse-tip {
+    left: 0;
+    --tip-offset: 0%;
+    translate: 0 0;
+  }
+  .pulse-cell:nth-child(4n) .pulse-tip {
+    left: auto;
+    right: 0;
+    --tip-offset: 0%;
+    translate: 0 0;
+  }
+  .pulse-tip { max-width: min(180px, 55vw); }
 }
 
 /* Theme-aware flagship Digital Commons spotlight card */

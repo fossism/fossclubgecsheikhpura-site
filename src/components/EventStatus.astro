@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { schedule } from "../lib/eventTime";
+interface Props { event: CollectionEntry<"events">["data"] }
+const { start, end } = schedule(Astro.props.event);
+const now = Date.now();
+---
+<span data-start={start} data-end={end} class="event-status inline-block font-mono text-xs font-semibold text-[var(--text-muted)]">
+  {now < start ? "Upcoming" : now < end ? "In progress" : "Past"}
+</span>
+<style>
+  .event-status.active { color: var(--brand-bright); }
+</style>
+<script>
+  function refreshEvents() {
+    const now = Date.now();
+    document.querySelectorAll<HTMLElement>(".event-status").forEach(label => {
+      const start = Number(label.dataset.start);
+      const end = Number(label.dataset.end);
+      const status = now < start ? "Upcoming" : now < end ? "In progress" : "Past";
+      if (label.textContent !== status) label.textContent = status;
+      label.classList.toggle("active", now < end);
+      const card = label.closest<HTMLElement>("[data-event-item]");
+      // Past cards retain newest-first source order after the upcoming sessions.
+      if (card) card.style.order = now < end ? String(Math.floor(start / 60000)) : "2147483647";
+    });
+    document.querySelectorAll<HTMLElement>("[data-calendar-start]").forEach(link => {
+      link.classList.toggle("hidden", now >= Number(link.dataset.calendarStart));
+    });
+  }
+  refreshEvents();
+  document.addEventListener("astro:page-load", refreshEvents);
+  document.addEventListener("visibilitychange", refreshEvents);
+  setInterval(refreshEvents, 30000);
+</script>

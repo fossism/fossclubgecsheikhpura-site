@@ -1,16 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const projects = [
-  {
-    name: "fossclubgecsheikhpura-site",
-    summary:
-      "Official website for FOSS Club, Government Engineering College, Sheikhpura — built with Astro 7, Tailwind CSS v4, and Content Collections.",
-    stack: ["Astro", "Tailwind CSS", "TypeScript"],
-    status: "Active",
-    repoUrl: "https://github.com/fossism/fossclubgecsheikhpura-site",
-  },
-];
+import { PROJECTS } from "../data/club";
 ---
 
 <BaseLayout title="Projects — FOSS Club GEC Sheikhpura">
@@ -26,9 +16,9 @@ const projects = [
     </div>
 
     <div class="mt-10 grid gap-5 md:grid-cols-2">
-      {projects.map((p) => (
+      {PROJECTS.map((p) => (
         <a
-          href={p.repoUrl}
+          href={`https://github.com/${p.repo}`}
           target="_blank"
           rel="noopener noreferrer"
           class="glass-card spotlight-card card-accent-line group flex flex-col rounded-2xl p-6 hover:-translate-y-1"
@@ -36,25 +26,25 @@ const projects = [
         >
           <div class="flex items-center justify-between gap-2">
             <span class="rounded-full border border-[#22b34f]/32 bg-[#22b34f]/14 px-2.5 py-0.5 font-mono text-[0.66rem] font-semibold text-[var(--brand-bright)]">
-              {p.status}
+              {p.author}
             </span>
             <span class="font-mono text-xs text-[var(--text-dim)] transition-colors group-hover:text-[var(--brand-bright)]">
               GitHub ↗
             </span>
           </div>
           <h2 class="mt-4 font-mono text-lg font-bold text-[var(--text)] transition-colors group-hover:text-[var(--brand-bright)]">
-            {p.name}
+            {p.title}
           </h2>
           <p class="mt-2 flex-1 text-sm leading-relaxed text-[var(--text-muted)]">
             {p.summary}
           </p>
-          <div class="mt-5 flex flex-wrap gap-1.5">
+          {p.stack && <div class="mt-5 flex flex-wrap gap-1.5">
             {p.stack.map((tech) => (
               <span class="rounded-full border border-[var(--border)] px-2.5 py-0.5 font-mono text-[0.68rem] text-[var(--text-dim)]">
                 {tech}
               </span>
             ))}
-          </div>
+          </div>}
         </a>
       ))}
 
@@ -62,7 +52,7 @@ const projects = [
         href="https://github.com/fossism/fossclubgecsheikhpura-site"
         target="_blank"
         rel="noopener noreferrer"
-        class="flex flex-col items-start justify-between rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-card)]/40 p-6 transition hover:-translate-y-1 hover:border-[var(--brand)]/50"
+        class="col-span-full flex flex-col items-start justify-between rounded-2xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-card)]/40 p-6 transition hover:-translate-y-1 hover:border-[var(--brand)]/50"
       >
         <div>
           <span class="font-mono text-[0.68rem] tracking-widest text-[var(--brand-bright)] uppercase">Contribute</span>
