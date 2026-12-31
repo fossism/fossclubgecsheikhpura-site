@@ -55,7 +55,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
   { name: "Pratyaksh Kumar", role: "Volunteer", group: "volunteer", handle: "pratyaksh_kumar", profileUrl: "https://fossunited.org/u/pratyaksh_kumar", avatarUrl: "https://fossunited.org/files/profile_dlulgaht0v141de8.webp" },
   { name: "Jeba Araji", role: "Volunteer", group: "volunteer", handle: "jeba_araji", profileUrl: "https://fossunited.org/u/jeba_araji", avatarUrl: "https://lh3.googleusercontent.com/a/ACg8ocKF-K2vwzCqEP2AdMLvdc6oXw4Gj8Jjluu9T4NO1sVc9JJSBMI=s96-c" },
   { name: "MD Arif", role: "Volunteer", group: "volunteer", handle: "md_arif", profileUrl: "https://fossunited.org/u/md_arif", avatarUrl: "https://fossunited.org/files/profile_8bu4ihpiio35d27935d279.webp" },
-  { name: "Aniket Maurya", role: "Volunteer", group: "volunteer", handle: "aniket_maurya", profileUrl: "https://fossunited.org/u/aniket_maurya", avatarUrl: "https://fossunited.org/files/profile_9q198m2m2t89209f89209f.webp" },
   { name: "Mithi Kumari", role: "Volunteer", group: "volunteer", handle: "mithi_kumari", profileUrl: "https://fossunited.org/u/mithi_kumari", avatarUrl: "https://fossunited.org/files/profile_2egi17407eefa7feefa7fe.webp" },
 ];
 

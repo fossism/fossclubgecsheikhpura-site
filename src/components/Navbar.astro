@@ -5,9 +5,9 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 const navItems = [
   { label: "Home", href: `${base}/`, match: "/" },
   { label: "Events", href: `${base}/events`, match: "/events" },
+  { label: "Projects", href: `${base}/projects`, match: "/projects" },
   { label: "Resources", href: `${base}/resources`, match: "/resources" },
   { label: "Team", href: `${base}/team`, match: "/team" },
-  { label: "Projects", href: `${base}/projects`, match: "/projects" },
 ];
 
 function isActive(match: string) {
@@ -17,7 +17,7 @@ function isActive(match: string) {
 }
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4 pointer-events-none">
+<header class="absolute top-0 left-0 right-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4 pointer-events-none">
   <div
     class="pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-[var(--border)] bg-[var(--bg-glass)] px-3 py-2 shadow-[0_14px_40px_-22px_rgba(0,0,0,0.75)] backdrop-blur-xl sm:px-4"
   >
