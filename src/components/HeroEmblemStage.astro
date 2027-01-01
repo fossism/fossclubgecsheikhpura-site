@@ -8,8 +8,8 @@
   <button
     type="button"
     id="hero-emblem-trigger"
-    aria-label="FOSS Club GEC Sheikhpura Emblem — click to replay reveal animation"
-    class="group relative flex aspect-square h-[240px] w-[240px] shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent p-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22b34f] sm:h-[300px] sm:w-[300px]"
+    aria-label="Make the FOSS Club emblem blink and smile"
+    class="group relative flex aspect-square size-[250px] shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent p-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22b34f] sm:size-[300px] lg:size-[340px]"
   >
     <!-- Exact 1:1 vector twin of official 5556x5556 club-logo.png with bodhya.net-style staggered mask-wipe reveal -->
     <svg
@@ -19,7 +19,7 @@
       height="300"
       fill="none"
       shape-rendering="geometricPrecision"
-      class="block aspect-square h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+      class="block aspect-square h-full w-full"
       aria-hidden="true"
     >
       <defs>
@@ -54,15 +54,21 @@
       <g mask="url(#foss-stage-3)">
         <path d="M0 100 H45 C75.376 100 100 124.624 100 155 V200 H0 V100 Z" fill="#22B34F" />
         <g class="foss-gaze">
-          <circle cx="32.5" cy="141" r="9.4" fill="#FFFFFF" class="foss-eye-blink" />
-          <circle cx="67.5" cy="141" r="9.4" fill="#FFFFFF" class="foss-eye-blink" />
+          <g class="foss-eye">
+            <circle cx="32.5" cy="141" r="9.4" fill="#FFFFFF" />
+            <circle cx="32.5" cy="141" r="3.1" fill="#1E1E1E" class="foss-pupil" />
+          </g>
+          <g class="foss-eye">
+            <circle cx="67.5" cy="141" r="9.4" fill="#FFFFFF" />
+            <circle cx="67.5" cy="141" r="3.1" fill="#1E1E1E" class="foss-pupil" />
+          </g>
         </g>
       </g>
 
       <!-- Stage 4: Bottom-right dark tile with slim friendly smile -->
       <g mask="url(#foss-stage-4)">
         <path d="M100 100 H145 C175.376 100 200 124.624 200 155 V200 H100 V100 Z" fill="#1E1E1E" />
-        <path d="M123 151.5 A27 25.5 0 0 0 177 151.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+        <path class="foss-smile" pathLength="100" stroke-dasharray="100 102" d="M123 151.5 A27 25.5 0 0 0 177 151.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
       </g>
     </svg>
   </button>
@@ -98,19 +104,19 @@
     animation: fossSweepX 760ms cubic-bezier(0.4, 0, 0.2, 1) 1880ms forwards;
   }
 
-  .foss-gaze {
-    transition: transform 100ms ease-out;
+  .foss-pupil {
+    transition: transform 90ms ease-out;
   }
 
-  .foss-gaze.tracking .foss-eye-blink {
+  .foss-gaze.tracking .foss-eye {
     animation: none;
   }
 
-  .foss-gaze.resting .foss-eye-blink {
+  .foss-gaze.resting .foss-eye {
     animation-delay: -5s;
   }
 
-  .foss-eye-blink {
+  .foss-eye {
     transform-box: fill-box;
     transform-origin: center;
     animation: fossBlink 6s ease-in-out 2.8s infinite;
@@ -126,8 +132,11 @@
       animation: none !important;
       transform: scaleX(1) !important;
     }
-    .foss-eye-blink {
+    .foss-eye {
       animation: none !important;
+    }
+    .foss-pupil {
+      transition: none;
     }
   }
 </style>
@@ -138,6 +147,8 @@
     if (!trigger) return;
     const svg = trigger.querySelector("svg")!;
     const eyes = svg.querySelector<SVGGElement>(".foss-gaze")!;
+    const pupils = Array.from(eyes.querySelectorAll<SVGCircleElement>(".foss-pupil"));
+    const hero = trigger.closest("section") ?? trigger;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const controller = new AbortController();
     const { signal } = controller;
@@ -145,27 +156,31 @@
 
     function reset() {
       clearTimeout(idle);
-      eyes.style.transform = "";
+      pupils.forEach((pupil) => (pupil.style.transform = ""));
       eyes.classList.remove("tracking", "resting");
     }
 
-    window.addEventListener("pointermove", (event) => {
+    hero.addEventListener("pointermove", (event) => {
       if (reduced.matches || event.pointerType === "touch") return;
       const matrix = svg.getScreenCTM();
       if (!matrix) return;
       const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
-      // Measure from the midpoint between the eyes, in the SVG's viewBox.
-      const dx = point.x - 50;
-      const dy = point.y - 141;
-      const scale = 11 / Math.max(80, Math.hypot(dx, dy));
-      eyes.style.transform = `translate(${dx * scale}px, ${dy * scale}px)`;
+      // The eye whites stay fixed; only the pupils move inside them.
+      const centers = [32.5, 67.5];
+      pupils.forEach((pupil, i) => {
+        const dx = point.x - centers[i];
+        const dy = point.y - 141;
+        const scale = 4.2 / Math.max(45, Math.hypot(dx, dy));
+        pupil.style.transform = `translate(${(dx * scale).toFixed(2)}px, ${(dy * scale).toFixed(2)}px)`;
+      });
       eyes.classList.add("tracking");
       clearTimeout(idle);
       idle = window.setTimeout(() => {
-        eyes.classList.replace("tracking", "resting");
-      }, 450);
+        reset();
+        eyes.classList.add("resting");
+      }, 600);
     }, { signal });
-    document.documentElement.addEventListener("pointerleave", reset, { signal });
+    hero.addEventListener("pointerleave", reset, { signal });
     window.addEventListener("blur", reset, { signal });
     reduced.addEventListener("change", reset, { signal });
     document.addEventListener("astro:before-swap", () => {
@@ -173,13 +188,26 @@
       clearTimeout(idle);
     }, { once: true });
 
-    trigger.onclick = () => {
-      const wipes = trigger.querySelectorAll<SVGRectElement>(".foss-wipe");
-      wipes.forEach((w) => {
-        w.style.animation = "none";
-        void w.getBoundingClientRect();
-        w.style.animation = "";
+    const smile = svg.querySelector<SVGPathElement>(".foss-smile")!;
+    const eyeShapes = eyes.querySelectorAll<SVGGElement>(".foss-eye");
+    trigger.addEventListener("click", () => {
+      if (reduced.matches) return;
+      clearTimeout(idle);
+      eyes.classList.remove("tracking", "resting");
+      eyeShapes.forEach((eye) => {
+        eye.animate(
+          { transform: ["scaleY(1)", "scaleY(0.08)", "scaleY(1)"] },
+          { duration: 240, easing: "ease-in-out" },
+        );
       });
-    };
+      smile.getAnimations().forEach((animation) => animation.cancel());
+      smile.animate([
+        { opacity: 1, strokeDashoffset: "0", offset: 0 },
+        { opacity: 0, strokeDashoffset: "0", offset: 0.18 },
+        { opacity: 0, strokeDashoffset: "101", offset: 0.22 },
+        { opacity: 1, strokeDashoffset: "96", offset: 0.3, easing: "ease-in-out" },
+        { opacity: 1, strokeDashoffset: "0", offset: 1 },
+      ], 1400);
+    }, { signal });
   });
 </script>
