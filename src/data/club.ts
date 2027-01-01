@@ -96,7 +96,7 @@ export const PILLARS = [
     code: "04",
     title: "Digital Commons & Public AI",
     icon: "sparkles",
-    summary: "Deep discussions with communities like BODHYA on open-source agentic AI, public digital goods, and open knowledge.",
+    summary: "In-depth discussions on open-source agentic AI, digital public goods, and open knowledge.",
     tags: ["Agentic AI", "Open Weights", "BODHYA", "DPI"],
     accent: "terracotta",
   },
