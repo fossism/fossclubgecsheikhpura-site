@@ -151,8 +151,7 @@ const payload = {
       team: () => [
         `<span class="text-[#38bdf8]">organisers (${payload.teamCount}):</span>`,
         `  Core Team  : ${payload.coreCount}`,
-        `  Design     : ${payload.designCount}`,
-        `  Volunteers : ${payload.teamCount - payload.coreCount - payload.designCount}`,
+        `  Designer   : ${payload.designCount}`,
         `  <a href="${payload.base}/team" class="text-[var(--brand)] hover:underline">→ meet everyone at /team</a>`,
       ],
       socials: () => [

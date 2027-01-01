@@ -1,16 +1,13 @@
 ---
 import SocialIcon from "./SocialIcon.astro";
-import { getCollection } from "astro:content";
-import { CLUB_META, SOCIAL_LINKS, TEAM_MEMBERS } from "../data/club";
+import { CLUB_META, SOCIAL_LINKS } from "../data/club";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const eventCount = (await getCollection("events")).length;
-const teamCount = TEAM_MEMBERS.length;
 ---
 
 <footer class="relative mt-24 overflow-hidden border-t border-[var(--border)] bg-[var(--bg-elev)]/80 backdrop-blur-md">
   <div class="relative z-10 mx-auto max-w-6xl px-5 pt-14 pb-8 sm:px-6">
     <div class="grid gap-10 border-b border-[var(--border)] pb-12 sm:grid-cols-2 lg:grid-cols-12">
-      <div class="lg:col-span-4">
+      <div class="lg:col-span-5">
         <a href={`${base}/`} class="inline-flex items-center gap-3 group">
           <img
             src={`${base}/assets/emblem-compact.svg`}
@@ -29,20 +26,7 @@ const teamCount = TEAM_MEMBERS.length;
         </p>
       </div>
 
-      <div class="lg:col-span-2">
-        <h4 class="font-mono text-xs font-semibold tracking-widest text-[var(--text-dim)] uppercase">Explore</h4>
-        <ul class="mt-4 space-y-2.5 text-sm text-[var(--text-muted)]">
-          <li><a href={`${base}/`} class="transition hover:text-[var(--brand-bright)]">Home</a></li>
-          <li><a href={`${base}/events`} class="transition hover:text-[var(--brand-bright)]">Events ({eventCount})</a></li>
-          <li><a href={`${base}/resources`} class="transition hover:text-[var(--brand-bright)]">Resources</a></li>
-          <li><a href={`${base}/team`} class="transition hover:text-[var(--brand-bright)]">Team ({teamCount})</a></li>
-          <li><a href={`${base}/projects`} class="transition hover:text-[var(--brand-bright)]">Projects</a></li>
-          <li><a href={`${base}/branding`} class="transition hover:text-[var(--brand-bright)]">Branding Kit</a></li>
-          <li><a href={`${base}/join`} class="transition hover:text-[var(--brand-bright)]">Join &amp; FAQ</a></li>
-        </ul>
-      </div>
-
-      <div class="lg:col-span-3">
+      <div class="lg:col-span-4">
         <h4 class="font-mono text-xs font-semibold tracking-widest text-[var(--text-dim)] uppercase">FOSS United</h4>
         <ul class="mt-4 space-y-2.5 text-sm text-[var(--text-muted)]">
           <li><a href={CLUB_META.chapterUrl} target="_blank" rel="noopener noreferrer" class="transition hover:text-[var(--brand-bright)]">Chapter Page ↗</a></li>
