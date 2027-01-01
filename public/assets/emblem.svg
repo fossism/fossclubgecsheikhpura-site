@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" role="img" aria-label="FOSS Club GEC Sheikhpura Emblem">
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" fill="none" shape-rendering="geometricPrecision" role="img" aria-label="FOSS Club GEC Sheikhpura Emblem">
   <!-- Top-left dark tile with joyful wide smile -->
   <path d="M0 0 H100 V100 H55 C24.624 100 0 75.376 0 45 V0 Z" fill="#1E1E1E" />
   <path d="M23 50 H81 C81 67.5 68 78.5 52 78.5 C36 78.5 23 67.5 23 50 Z" fill="#FFFFFF" />

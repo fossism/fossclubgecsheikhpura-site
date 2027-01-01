@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" fill="none" shape-rendering="geometricPrecision" role="img" aria-label="FOSS Club GEC Sheikhpura Emblem">
+  <!-- Compact-size version with slightly bolder strokes for crisp small displays -->
+  <path d="M0 0 H100 V100 H55 C24.624 100 0 75.376 0 45 V0 Z" fill="#1E1E1E" />
+  <path d="M23 50 H81 C81 67.5 68 78.5 52 78.5 C36 78.5 23 67.5 23 50 Z" fill="#FFFFFF" />
+  <path d="M100 0 H200 V45 C200 75.376 175.376 100 145 100 H100 V0 Z" fill="#22B34F" />
+  <path d="M123 38.5 A11 10.2 0 0 1 145 38.5" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" />
+  <path d="M155 38.5 A11 10.2 0 0 1 177 38.5" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" />
+  <path d="M0 100 H45 C75.376 100 100 124.624 100 155 V200 H0 V100 Z" fill="#22B34F" />
+  <circle cx="32.5" cy="141" r="9.4" fill="#FFFFFF" />
+  <circle cx="67.5" cy="141" r="9.4" fill="#FFFFFF" />
+  <path d="M100 100 H145 C175.376 100 200 124.624 200 155 V200 H100 V100 Z" fill="#1E1E1E" />
+  <path d="M123 151.5 A27 25.5 0 0 0 177 151.5" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" />
+</svg>
