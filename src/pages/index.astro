@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EventStatus from "../components/EventStatus.astro";
-import NetworkCanvas from "../components/NetworkCanvas.astro";
 import HeroEmblemStage from "../components/HeroEmblemStage.astro";
 import MemberAvatar from "../components/MemberAvatar.astro";
 import {
@@ -47,11 +46,9 @@ function resolvePoster(poster?: string) {
 
 <BaseLayout>
   <!-- =========================================================
-       HERO — Constellation Canvas + Ambient Orbs + Terminal
+       HERO — Ambient glow and interactive emblem
   ========================================================== -->
   <section class="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
-    <NetworkCanvas />
-
     <!-- Subtle ambient glowing orbs -->
     <div
       class="ambient-orb -top-12 right-[12%] h-72 w-72 bg-[#22b34f]/20"
