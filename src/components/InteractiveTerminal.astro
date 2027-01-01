@@ -28,11 +28,11 @@ const payload = {
     <div class="flex items-center gap-1.5" aria-hidden="true">
       <span class="h-2.5 w-2.5 rounded-full bg-[#ef4444]"></span>
       <span class="h-2.5 w-2.5 rounded-full bg-[#f59e0b]"></span>
-      <span class="h-2.5 w-2.5 rounded-full bg-[#22c55e]"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-[var(--brand)]"></span>
     </div>
     <span class="truncate px-2">fossctl@gec-sheikhpura — zsh</span>
-    <span class="inline-flex items-center gap-1.5 rounded bg-[#22b34f]/15 px-1.5 py-0.5 text-[0.63rem] text-[#4ade80]">
-      <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-[#4ade80]"></span>
+    <span class="inline-flex items-center gap-1.5 rounded bg-[#22b34f]/15 px-1.5 py-0.5 text-[0.63rem] text-[var(--brand)]">
+      <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--brand)]"></span>
       LIVE
     </span>
   </div>
@@ -42,7 +42,7 @@ const payload = {
 
   <!-- Input -->
   <form id="hero-term-form" class="relative z-20 flex items-center gap-2 border-t border-white/10 bg-white/[0.025] px-4 py-2.5" autocomplete="off">
-    <span class="font-bold text-[#4ade80]">❯</span>
+    <span class="font-bold text-[var(--brand)]">❯</span>
     <input
       id="hero-term-input"
       type="text"
@@ -58,7 +58,7 @@ const payload = {
       <button
         type="button"
         data-term-cmd={cmd}
-        class="cursor-pointer rounded-full border border-[#22b34f]/30 bg-[#22b34f]/10 px-2.5 py-0.5 text-[0.68rem] text-[#86efac] transition hover:-translate-y-0.5 hover:border-[#4ade80]/60 hover:bg-[#22b34f]/24"
+        class="cursor-pointer rounded-full border border-[#22b34f]/30 bg-[#22b34f]/10 px-2.5 py-0.5 text-[0.68rem] text-[var(--brand)] transition hover:-translate-y-0.5 hover:border-[var(--brand)]/60 hover:bg-[#22b34f]/24"
       >
         {cmd}
       </button>
@@ -101,7 +101,7 @@ const payload = {
       setTimeout(() => {
         window.location.href = `${payload.base}${path}`;
       }, 420);
-      return [`<span class="text-[#4ade80]">[ok]</span> navigating to <span class="text-[#e0b26d]">${esc(label)}</span> ...`];
+      return [`<span class="text-[var(--brand)]">[ok]</span> navigating to <span class="text-[#e0b26d]">${esc(label)}</span> ...`];
     };
 
     const cmds = {
@@ -124,7 +124,7 @@ const payload = {
         `  clear         — clear terminal`,
       ],
       neofetch: () => [
-        `<span class="text-[#4ade80]">▄█ █▄</span>  <span class="font-bold text-[#f3f8f4]">FOSS Club @ GEC Sheikhpura</span>`,
+        `<span class="text-[var(--brand)]">▄█ █▄</span>  <span class="font-bold text-[#f3f8f4]">FOSS Club @ GEC Sheikhpura</span>`,
         `<span class="text-[#22b34f]">█▄ ▄█</span>  ──────────────────────────`,
         `  <span class="text-[#38bdf8]">Est:</span>      ${esc(payload.established)}`,
         `  <span class="text-[#38bdf8]">Location:</span> Sheikhpura, Bihar (25.13°N)`,
@@ -137,15 +137,15 @@ const payload = {
         `<span class="text-[#38bdf8]">latest sessions (${payload.eventCount} total):</span>`,
         ...payload.events.map(
           (e) =>
-            `  • <span class="text-[#e0b26d]">${esc(e.date)}</span>  <a href="${payload.base}/events/${esc(e.slug)}" class="underline decoration-[#4ade80]/50 underline-offset-2 hover:text-[#4ade80]">${esc(e.title)}</a>`
+            `  • <span class="text-[#e0b26d]">${esc(e.date)}</span>  <a href="${payload.base}/events/${esc(e.slug)}" class="underline decoration-[var(--brand)]/50 underline-offset-2 hover:text-[var(--brand)]">${esc(e.title)}</a>`
         ),
-        `  <a href="${payload.base}/events" class="text-[#4ade80] hover:underline">→ open full /events archive</a>`,
+        `  <a href="${payload.base}/events" class="text-[var(--brand)] hover:underline">→ open full /events archive</a>`,
       ],
       resources: () => [
         `<span class="text-[#38bdf8]">starter tracks (${payload.resources.length}):</span>`,
         ...payload.resources.map(
           (r) =>
-            `  <span class="text-[#e0b26d]">${esc(r.code)}</span> <a href="${payload.base}/resources/${esc(r.slug)}" class="underline decoration-[#4ade80]/50 underline-offset-2 hover:text-[#4ade80]">${esc(r.title)}</a>`
+            `  <span class="text-[#e0b26d]">${esc(r.code)}</span> <a href="${payload.base}/resources/${esc(r.slug)}" class="underline decoration-[var(--brand)]/50 underline-offset-2 hover:text-[var(--brand)]">${esc(r.title)}</a>`
         ),
       ],
       team: () => [
@@ -153,28 +153,28 @@ const payload = {
         `  Core Team  : ${payload.coreCount}`,
         `  Design     : ${payload.designCount}`,
         `  Volunteers : ${payload.teamCount - payload.coreCount - payload.designCount}`,
-        `  <a href="${payload.base}/team" class="text-[#4ade80] hover:underline">→ meet everyone at /team</a>`,
+        `  <a href="${payload.base}/team" class="text-[var(--brand)] hover:underline">→ meet everyone at /team</a>`,
       ],
       socials: () => [
         `<span class="text-[#38bdf8]">channels:</span>`,
         ...payload.socials.map(
           (s) =>
-            `  <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="text-[#86efac] hover:underline">${esc(s.name.padEnd(10))}</a> <span class="text-[#9bad9f]">${esc(s.handle)}</span>`
+            `  <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] hover:underline">${esc(s.name.padEnd(10))}</a> <span class="text-[#9bad9f]">${esc(s.handle)}</span>`
         ),
       ],
       brand: () => [
         `<span class="text-[#38bdf8]">brand palette:</span>`,
         `  <span style="color:#22b34f">██</span> FOSS Green        #22B34F`,
-        `  <span style="color:#4ade80">██</span> Terminal Lime     #4ADE80`,
+        `  <span style="color:#106b30">██</span> Deep Green        #106B30`,
         `  <span style="color:#b85f4d">██</span> Bihar Terracotta  #B85F4D`,
         `  <span style="color:#e0b26d">██</span> Warm Ochre        #E0B26D`,
-        `  <a href="${payload.base}/branding" class="text-[#4ade80] hover:underline">→ open /branding manual</a>`,
+        `  <a href="${payload.base}/branding" class="text-[var(--brand)] hover:underline">→ open /branding manual</a>`,
       ],
       ls: () => [
         `<span class="text-[#38bdf8]">events/</span>  <span class="text-[#38bdf8]">resources/</span>  <span class="text-[#38bdf8]">team/</span>  <span class="text-[#38bdf8]">branding/</span>  <span class="text-[#38bdf8]">join/</span>  README.md`,
       ],
       "cat readme.md": () => [
-        `<span class="text-[#4ade80]"># FOSS Club — GEC Sheikhpura</span>`,
+        `<span class="text-[var(--brand)]"># FOSS Club — GEC Sheikhpura</span>`,
         `Build openly. Ship in public.`,
         `Free student-led workshops on Linux, Git, GSoC,`,
         `and Digital Commons across Bihar.`,
@@ -191,14 +191,14 @@ const payload = {
           ` ┌${line}┐`,
           ` │ <span class="text-[#e0b26d]">${esc(msg)}</span> │`,
           ` └${line}┘`,
-          `     \\   <span class="text-[#86efac]">▄█</span><span class="text-[#4ade80]">█▄</span>`,
-          `      \\  <span class="text-[#22b34f]">█▄</span><span class="text-[#86efac]">▄█</span>  (foss mascot)`,
+          `     \\   <span class="text-[var(--brand)]">▄█</span><span class="text-[var(--brand)]">█▄</span>`,
+          `      \\  <span class="text-[#22b34f]">█▄</span><span class="text-[var(--brand)]">▄█</span>  (foss mascot)`,
         ];
       },
       party: () => {
         window.fossConfetti?.();
         window.fossToast?.("🎉 Open source party mode!");
-        return [`<span class="text-[#4ade80]">[party]</span> launched confetti in FOSS brand colors!`];
+        return [`<span class="text-[var(--brand)]">[party]</span> launched confetti in FOSS brand colors!`];
       },
       confetti: () => cmds.party(),
       matrix: () => {
@@ -206,12 +206,12 @@ const payload = {
         const rows = Array.from({ length: 6 }, () =>
           `<span class="text-[#22b34f]/90">${Array.from({ length: 34 }, () => glyphs[Math.floor(Math.random() * glyphs.length)]).join("")}</span>`
         );
-        return [...rows, `<span class="text-[#4ade80]">wake up, builder. the repo awaits.</span>`];
+        return [...rows, `<span class="text-[var(--brand)]">wake up, builder. the repo awaits.</span>`];
       },
       "sudo join": () => goTo("/join", "/join"),
       theme: () => {
         window.fossToggleTheme?.();
-        return [`<span class="text-[#4ade80]">[ok]</span> toggled color scheme.`];
+        return [`<span class="text-[var(--brand)]">[ok]</span> toggled color scheme.`];
       },
     };
 
@@ -230,7 +230,7 @@ const payload = {
         return;
       }
 
-      print([`<span class="text-[#4ade80]">student@gecs</span>:<span class="text-[#38bdf8]">~/foss</span>$ ${esc(trimmed)}`]);
+      print([`<span class="text-[var(--brand)]">student@gecs</span>:<span class="text-[#38bdf8]">~/foss</span>$ ${esc(trimmed)}`]);
 
       if (lower.startsWith("echo ")) {
         print([esc(trimmed.slice(5))]);
@@ -253,7 +253,7 @@ const payload = {
 
     out.innerHTML = "";
     print([
-      `<span class="text-[#4ade80]">student@gecs</span>:<span class="text-[#38bdf8]">~/foss</span>$ ./fossctl neofetch`,
+      `<span class="text-[var(--brand)]">student@gecs</span>:<span class="text-[#38bdf8]">~/foss</span>$ ./fossctl neofetch`,
       ...cmds.neofetch(),
       `<span class="text-[#6f8276]">hint: try Tab, ↑ history, <span class="text-[#e0b26d]">cowsay</span>, <span class="text-[#e0b26d]">matrix</span>, or ⌘K</span>`,
     ]);

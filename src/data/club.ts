@@ -104,7 +104,7 @@ export const PILLARS = [
 
 export const BRAND_SWATCHES: BrandSwatch[] = [
   { name: "FOSS Green", token: "--brand", hex: "#22B34F", rgb: "34, 179, 79", usage: "Primary logo tile, active accents, primary CTAs" },
-  { name: "Terminal Lime", token: "--brand-bright", hex: "#4ADE80", rgb: "74, 222, 128", usage: "Highlights, hover states, status pulses" },
+  { name: "Deep Green", token: "--brand-bright", hex: "#106B30", rgb: "16, 107, 48", usage: "Small text and links on light backgrounds" },
   { name: "Deep Charcoal", token: "--brand-charcoal", hex: "#1E1E1E", rgb: "30, 30, 30", usage: "Logo dark tiles, light-mode primary ink" },
   { name: "Obsidian Canvas", token: "--bg", hex: "#06090C", rgb: "6, 9, 12", usage: "Dark-mode background & terminal chrome" },
   { name: "Bihar Terracotta", token: "--accent-terracotta", hex: "#B85F4D", rgb: "184, 95, 77", usage: "Cultural spotlight accents & special posters" },

@@ -67,7 +67,7 @@ function resolvePoster(poster?: string) {
       <div class="lg:col-span-7">
         <h1 class="font-[Inter,sans-serif] text-[clamp(2.8rem,6.5vw,5.25rem)] font-extrabold leading-[1.06] tracking-[-0.045em] text-[var(--text)]">
           Build openly.<br />
-          <span class="text-[var(--brand)]">Ship in public.</span>
+          <span class="text-gradient">Ship in public.</span>
         </h1>
 
         <p class="mt-6 max-w-lg text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
@@ -194,7 +194,7 @@ function resolvePoster(poster?: string) {
             const hasEvent = m.count > 0;
             const bg =
               m.count >= 2
-                ? "#4ade80"
+                ? "var(--brand)"
                 : m.count === 1
                   ? "rgba(34, 179, 79, 0.78)"
                   : "rgba(128, 148, 136, 0.14)";
@@ -219,7 +219,7 @@ function resolvePoster(poster?: string) {
                   </span>
                 )}
                 <div class="pulse-tip pointer-events-none absolute bottom-full left-1/2 z-30 mb-2 w-max max-w-[200px] -translate-x-1/2 translate-y-1 rounded-xl border border-white/15 bg-[#080d12] px-2.5 py-1.5 text-center font-mono text-[0.64rem] text-[#f3f8f4] opacity-0 shadow-xl transition duration-150">
-                  <div class="font-bold text-[#4ade80]">{m.label}</div>
+                  <div class="font-bold text-[var(--brand)]">{m.label}</div>
                   {hasEvent ? (
                     <div class="mt-0.5 leading-snug text-[#d2e2d7]">{m.events.map((e) => e.data.title).join(" · ")}</div>
                   ) : (
@@ -234,7 +234,7 @@ function resolvePoster(poster?: string) {
         <div class="mt-3 flex flex-wrap items-center justify-end gap-2 text-[0.7rem] text-[var(--text-dim)]">
           <span class="inline-flex items-center gap-2 font-mono">
             <span class="inline-flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-[#22b34f]/80"></i>1 session</span>
-            <span class="inline-flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-[#4ade80]"></i>2+ sessions</span>
+            <span class="inline-flex items-center gap-1"><i class="h-2 w-2 rounded-sm bg-[var(--brand)]"></i>2+ sessions</span>
           </span>
         </div>
       </div>

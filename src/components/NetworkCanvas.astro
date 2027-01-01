@@ -65,7 +65,7 @@
         t += 0.018;
         ctx.clearRect(0, 0, w, h);
         const isLight = document.documentElement.getAttribute("data-theme") === "light";
-        const lineBase = isLight ? [23, 155, 66] : [34, 179, 79];
+        const lineBase = isLight ? [34, 179, 79] : [34, 179, 79];
 
         for (let i = 0; i < nodes.length; i++) {
           const n = nodes[i];
@@ -108,7 +108,7 @@
           let fill;
           if (n.kind === "cyan") fill = isLight ? `rgba(2, 132, 199, ${0.42 * pulse})` : `rgba(56, 189, 248, ${0.6 * pulse})`;
           else if (n.kind === "ochre") fill = isLight ? `rgba(184, 95, 77, ${0.4 * pulse})` : `rgba(224, 178, 109, ${0.56 * pulse})`;
-          else fill = isLight ? `rgba(23, 155, 66, ${0.48 * pulse})` : `rgba(74, 222, 128, ${0.62 * pulse})`;
+          else fill = isLight ? `rgba(34, 179, 79, ${0.48 * pulse})` : `rgba(34, 179, 79, ${0.62 * pulse})`;
 
           ctx.fillStyle = fill;
           ctx.beginPath();

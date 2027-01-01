@@ -53,8 +53,10 @@
       <!-- Stage 3: Bottom-left green tile with crisp curious eyes -->
       <g mask="url(#foss-stage-3)">
         <path d="M0 100 H45 C75.376 100 100 124.624 100 155 V200 H0 V100 Z" fill="#22B34F" />
-        <circle cx="32.5" cy="141" r="9.4" fill="#FFFFFF" class="foss-eye-blink" />
-        <circle cx="67.5" cy="141" r="9.4" fill="#FFFFFF" class="foss-eye-blink" />
+        <g class="foss-gaze">
+          <circle cx="32.5" cy="141" r="9.4" fill="#FFFFFF" class="foss-eye-blink" />
+          <circle cx="67.5" cy="141" r="9.4" fill="#FFFFFF" class="foss-eye-blink" />
+        </g>
       </g>
 
       <!-- Stage 4: Bottom-right dark tile with slim friendly smile -->
@@ -96,7 +98,18 @@
     animation: fossSweepX 760ms cubic-bezier(0.4, 0, 0.2, 1) 1880ms forwards;
   }
 
-  /* Subtle natural blink after reveal settles */
+  .foss-gaze {
+    transition: transform 100ms ease-out;
+  }
+
+  .foss-gaze.tracking .foss-eye-blink {
+    animation: none;
+  }
+
+  .foss-gaze.resting .foss-eye-blink {
+    animation-delay: -5s;
+  }
+
   .foss-eye-blink {
     transform-box: fill-box;
     transform-origin: center;
@@ -119,13 +132,49 @@
   }
 </style>
 
-<script is:inline>
+<script>
   document.addEventListener("astro:page-load", () => {
     const trigger = document.getElementById("hero-emblem-trigger");
     if (!trigger) return;
+    const svg = trigger.querySelector("svg")!;
+    const eyes = svg.querySelector<SVGGElement>(".foss-gaze")!;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const controller = new AbortController();
+    const { signal } = controller;
+    let idle: number;
+
+    function reset() {
+      clearTimeout(idle);
+      eyes.style.transform = "";
+      eyes.classList.remove("tracking", "resting");
+    }
+
+    window.addEventListener("pointermove", (event) => {
+      if (reduced.matches || event.pointerType === "touch") return;
+      const matrix = svg.getScreenCTM();
+      if (!matrix) return;
+      const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+      // Measure from the midpoint between the eyes, in the SVG's viewBox.
+      const dx = point.x - 50;
+      const dy = point.y - 141;
+      const scale = 11 / Math.max(80, Math.hypot(dx, dy));
+      eyes.style.transform = `translate(${dx * scale}px, ${dy * scale}px)`;
+      eyes.classList.add("tracking");
+      clearTimeout(idle);
+      idle = window.setTimeout(() => {
+        eyes.classList.replace("tracking", "resting");
+      }, 450);
+    }, { signal });
+    document.documentElement.addEventListener("pointerleave", reset, { signal });
+    window.addEventListener("blur", reset, { signal });
+    reduced.addEventListener("change", reset, { signal });
+    document.addEventListener("astro:before-swap", () => {
+      controller.abort();
+      clearTimeout(idle);
+    }, { once: true });
 
     trigger.onclick = () => {
-      const wipes = trigger.querySelectorAll(".foss-wipe");
+      const wipes = trigger.querySelectorAll<SVGRectElement>(".foss-wipe");
       wipes.forEach((w) => {
         w.style.animation = "none";
         void w.getBoundingClientRect();

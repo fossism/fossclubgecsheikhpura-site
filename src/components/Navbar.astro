@@ -43,12 +43,8 @@ function isActive(match: string) {
         return (
           <a
             href={item.href}
-            class:list={[
-              "py-1.5 text-[0.86rem] font-medium transition-colors duration-150",
-              active
-                ? "text-[var(--brand-bright)]"
-                : "text-[var(--text-muted)] hover:text-[var(--brand-bright)]",
-            ]}
+            aria-current={active ? "page" : undefined}
+            class="py-1.5 text-[0.86rem] font-medium text-[var(--brand-bright)] decoration-[var(--brand)] decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
           >
             {item.label}
           </a>
@@ -98,12 +94,8 @@ function isActive(match: string) {
     {navItems.map((item) => (
       <a
         href={item.href}
-        class:list={[
-          "px-2 py-2 text-sm font-medium transition-colors",
-          isActive(item.match)
-            ? "text-[var(--brand-bright)]"
-            : "text-[var(--text-muted)] hover:text-[var(--brand-bright)]",
-        ]}
+        aria-current={isActive(item.match) ? "page" : undefined}
+        class="rounded-lg px-2 py-2 text-sm font-medium text-[var(--brand-bright)] hover:bg-[var(--brand-soft)] aria-[current=page]:bg-[var(--brand-soft)]"
       >
         {item.label}
       </a>

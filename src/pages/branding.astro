@@ -96,7 +96,7 @@ const cssTokens = `:root {\n${BRAND_SWATCHES.map((s) => `  ${s.token}: ${s.hex};
           type="button"
           data-copy={cssTokens}
           data-copy-label="tokens.css"
-          class="cursor-pointer rounded-full border border-white/15 px-3 py-0.5 text-[#86efac] transition hover:border-[#4ade80]"
+          class="cursor-pointer rounded-full border border-white/15 px-3 py-0.5 text-[var(--brand)] transition hover:border-[var(--brand)]"
         >
           Copy
         </button>

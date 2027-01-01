@@ -138,7 +138,7 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
 
           const ox = typeof originX === "number" ? originX : w / 2;
           const oy = typeof originY === "number" ? originY : h * 0.35;
-          const colors = ["#22b34f", "#4ade80", "#86efac", "#38bdf8", "#e0b26d", "#b85f4d", "#f3f8f4"];
+          const colors = ["#22b34f", "#38bdf8", "#e0b26d", "#b85f4d", "#f3f8f4"];
           const pieces = Array.from({ length: 78 }, () => {
             const angle = Math.random() * Math.PI * 2;
             const speed = 3 + Math.random() * 8.5;
